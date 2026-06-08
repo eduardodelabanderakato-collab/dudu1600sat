@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAT 1600 — Dudu's Ivy League Mission</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#030712;--s1:#0a0f1e;--s2:#111827;--s3:#1e2535;--s4:#263047;
+  --border:rgba(255,255,255,0.06);--border2:rgba(255,255,255,0.1);--border3:rgba(255,255,255,0.18);
+  --text:#f1f5f9;--text2:#cbd5e1;--muted:#64748b;--muted2:#94a3b8;
+  --blue:#3b82f6;--blue-l:#60a5fa;
+  --purple:#a855f7;--purple-l:#c084fc;
+  --orange:#f97316;--orange-l:#fb923c;
+  --red:#ef4444;--red-l:#f87171;
+  --green:#22c55e;--green-l:#4ade80;
+  --cyan:#06b6d4;--yellow:#eab308;--yellow-l:#fbbf24;
+  --pink:#ec4899;--indigo:#6366f1;
+  --sw:248px;--r:14px;--rsm:10px;--rlg:20px;
+}
+html{font-family:'Inter',sans-serif;font-size:14px;scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);min-height:100vh;display:flex;overflow-x:hidden;}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--s3);border-radius:99px;}
+
+/* SIDEBAR */
+#sidebar{width:var(--sw);background:var(--s1);border-right:1px solid var(--border);position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:200;overflow-y:auto;}
+.sb-logo{padding:26px 20px 20px;border-bottom:1px solid var(--border);}
+.sb-logo-row{display:flex;align-items:center;gap:10px;margin-bottom:3px;}
+.sb-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--blue),var(--purple));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.sb-title{font-size:15px;font-weight:900;letter-spacing:-0.4px;background:linear-gradient(135deg,var(--blue-l),var(--purple-l));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.sb-sub{font-size:11px;color:var(--muted);font-weight:500;}
+.sb-nav{padding:14px 12px;flex:1;}
+.sb-section{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;padding:10px 8px 5px;}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:var(--rsm);cursor:pointer;transition:all .15s;color:var(--muted2);font-size:13px;font-weight:500;margin-bottom:2px;border:1px solid transparent;user-select:none;}
+.nav-item:hover{background:var(--s2);color:var(--text);border-color:var(--border);}
+.nav-item.active{background:rgba(59,130,246,0.1);color:var(--blue-l);border-color:rgba(59,130,246,0.2);}
+.nav-icon{font-size:15px;width:22px;text-align:center;flex-shrink:0;}
+.nav-divider{height:1px;background:var(--border);margin:6px 0;}
+.sb-score-widget{margin:12px;padding:16px;background:linear-gradient(135deg,rgba(59,130,246,0.08),rgba(168,85,247,0.08));border:1px solid rgba(59,130,246,0.15);border-radius:var(--r);}
+.ssw-lbl{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;}
+.ssw-scores{display:flex;align-items:baseline;gap:4px;margin-bottom:7px;}
+.ssw-curr{font-size:30px;font-weight:900;letter-spacing:-1px;background:linear-gradient(135deg,var(--blue-l),var(--purple-l));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.ssw-sep{font-size:13px;color:var(--muted);}
+.ssw-tgt{font-size:13px;color:var(--muted);font-weight:600;}
+.ssw-bar{height:4px;background:var(--s3);border-radius:99px;margin-bottom:9px;overflow:hidden;}
+.ssw-bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--purple));transition:width 1s cubic-bezier(.4,0,.2,1);}
+.ssw-btn{font-size:11px;color:var(--blue-l);background:none;border:none;cursor:pointer;font-family:inherit;font-weight:600;display:flex;align-items:center;gap:4px;}
+.ssw-btn:hover{opacity:.8;}
+
+/* MAIN */
+#main{margin-left:var(--sw);flex:1;min-height:100vh;}
+.view{display:none;}
+.view.active{display:block;animation:pageIn .28s ease;}
+@keyframes pageIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+
+/* CARDS */
+.card{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:22px;transition:border-color .2s;}
+.card:hover{border-color:var(--border2);}
+.card-title{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.stat-card{text-align:center;padding:22px 16px;}
+.stat-num{font-size:36px;font-weight:900;letter-spacing:-1.5px;line-height:1;}
+.stat-lbl{font-size:12px;color:var(--muted2);margin-top:6px;font-weight:500;}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;padding:3px 8px;border-radius:99px;text-transform:uppercase;letter-spacing:.05em;}
+.badge-test{background:rgba(239,68,68,0.15);color:var(--red-l);}
+.badge-concept{background:rgba(59,130,246,0.15);color:var(--blue-l);}
+.badge-practice{background:rgba(168,85,247,0.15);color:var(--purple-l);}
+.badge-review{background:rgba(249,115,22,0.15);color:var(--orange-l);}
+.badge-rest{background:rgba(107,114,128,0.15);color:#9ca3af;}
+
+/* LINK BTNS */
+.link-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:var(--rsm);font-size:12px;font-weight:600;text-decoration:none;transition:all .15s;cursor:pointer;border:1px solid transparent;font-family:inherit;white-space:nowrap;}
+.link-btn.blue{background:rgba(59,130,246,0.12);color:var(--blue-l);border-color:rgba(59,130,246,0.2);}
+.link-btn.blue:hover{background:rgba(59,130,246,0.22);transform:translateY(-1px);}
+.link-btn.purple{background:rgba(168,85,247,0.12);color:var(--purple-l);border-color:rgba(168,85,247,0.2);}
+.link-btn.purple:hover{background:rgba(168,85,247,0.22);transform:translateY(-1px);}
+.link-btn.green{background:rgba(34,197,94,0.12);color:var(--green-l);border-color:rgba(34,197,94,0.2);}
+.link-btn.green:hover{background:rgba(34,197,94,0.22);transform:translateY(-1px);}
+.link-btn.orange{background:rgba(249,115,22,0.12);color:var(--orange-l);border-color:rgba(249,115,22,0.2);}
+.link-btn.orange:hover{background:rgba(249,115,22,0.22);transform:translateY(-1px);}
+
+/* HOME */
+.hero{position:relative;padding:56px 44px 48px;overflow:hidden;border-bottom:1px solid var(--border);}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 15% 50%,rgba(59,130,246,0.16) 0%,transparent 55%),radial-gradient(ellipse at 85% 20%,rgba(168,85,247,0.12) 0%,transparent 50%),radial-gradient(ellipse at 65% 85%,rgba(34,197,94,0.07) 0%,transparent 45%);animation:heroPulse 7s ease-in-out infinite alternate;}
+@keyframes heroPulse{0%{opacity:.75;}100%{opacity:1;}}
+.hero-inner{position:relative;z-index:1;display:flex;align-items:center;gap:56px;}
+.hero-left{flex:1;}
+.hero-tag{display:inline-flex;align-items:center;gap:7px;background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.22);color:var(--blue-l);font-size:10px;font-weight:800;padding:5px 13px;border-radius:99px;margin-bottom:18px;text-transform:uppercase;letter-spacing:.08em;}
+.hero-title{font-size:50px;font-weight:900;letter-spacing:-2px;line-height:1.05;margin-bottom:14px;}
+.hero-title .hl{background:linear-gradient(135deg,var(--blue-l) 0%,var(--purple-l) 50%,#f472b6 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-sub{font-size:16px;color:var(--muted2);margin-bottom:28px;line-height:1.55;max-width:420px;}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-primary{padding:12px 26px;background:linear-gradient(135deg,var(--blue),#7c3aed);color:#fff;border:none;border-radius:var(--rsm);font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;box-shadow:0 4px 20px rgba(59,130,246,0.3);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(59,130,246,0.4);}
+.btn-ghost{padding:12px 26px;background:rgba(255,255,255,0.06);color:var(--text2);border:1px solid var(--border2);border-radius:var(--rsm);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;}
+.btn-ghost:hover{background:rgba(255,255,255,0.1);border-color:var(--border3);}
+.hero-right{display:flex;flex-direction:column;align-items:center;gap:20px;flex-shrink:0;}
+.hero-gauge-wrap{position:relative;display:inline-flex;align-items:center;justify-content:center;}
+.hero-gauge-svg{transform:rotate(-90deg);filter:drop-shadow(0 0 24px rgba(59,130,246,0.28));}
+.hero-gauge-center{position:absolute;text-align:center;}
+.hero-gauge-score{font-size:36px;font-weight:900;letter-spacing:-2px;background:linear-gradient(135deg,var(--blue-l),var(--purple-l));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-gauge-sub{font-size:11px;color:var(--muted2);margin-top:2px;}
+.hero-countdown{text-align:center;padding:18px 32px;background:rgba(255,255,255,0.04);border:1px solid var(--border2);border-radius:var(--r);min-width:190px;}
+.countdown-num{font-size:42px;font-weight:900;letter-spacing:-2px;color:var(--yellow-l);}
+.countdown-lbl{font-size:10px;color:var(--muted2);font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-top:3px;}
+.countdown-date{font-size:11px;color:var(--muted);margin-top:6px;}
+
+.home-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:22px 44px;background:var(--s1);border-bottom:1px solid var(--border);}
+.hs-card{padding:16px 18px;background:var(--s2);border:1px solid var(--border);border-radius:var(--r);transition:border-color .2s;}
+.hs-card:hover{border-color:var(--border2);}
+.hs-num{font-size:28px;font-weight:900;letter-spacing:-1px;line-height:1.1;}
+.hs-lbl{font-size:11px;color:var(--muted2);margin-top:4px;font-weight:500;}
+.hs-sub{font-size:10px;color:var(--muted);margin-top:2px;}
+
+.home-body{padding:28px 44px 40px;}
+.section-hdr{font-size:18px;font-weight:800;letter-spacing:-.4px;margin-bottom:16px;}
+.home-main-grid{display:grid;grid-template-columns:1fr 330px;gap:20px;margin-bottom:28px;}
+
+/* TODAY CARD */
+.today-card{background:linear-gradient(135deg,rgba(59,130,246,0.07),rgba(168,85,247,0.07));border:1px solid rgba(59,130,246,0.18);border-radius:var(--rlg);padding:28px;}
+.today-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(59,130,246,0.14);color:var(--blue-l);font-size:10px;font-weight:800;padding:4px 12px;border-radius:99px;margin-bottom:14px;text-transform:uppercase;letter-spacing:.08em;border:1px solid rgba(59,130,246,0.2);}
+.today-title{font-size:22px;font-weight:900;letter-spacing:-.5px;margin-bottom:10px;}
+.today-meta{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap;}
+.today-chip{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted2);background:rgba(255,255,255,0.05);padding:4px 10px;border-radius:6px;border:1px solid var(--border);}
+.today-tasks{display:flex;flex-direction:column;gap:8px;margin-bottom:18px;}
+.today-task-row{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--text2);line-height:1.4;}
+.task-arr{color:var(--blue-l);font-weight:700;flex-shrink:0;margin-top:1px;}
+.today-links{display:flex;gap:8px;flex-wrap:wrap;}
+.today-tip{margin-top:16px;background:rgba(234,179,8,0.07);border:1px solid rgba(234,179,8,0.18);border-radius:var(--rsm);padding:12px 16px;font-size:12px;color:var(--yellow-l);line-height:1.5;}
+
+/* Phase card on home */
+.phase-card{display:flex;flex-direction:column;gap:16px;}
+.phase-mini-card{padding:16px;background:var(--s2);border:1px solid var(--border);border-radius:var(--r);transition:all .2s;}
+.phase-mini-card:hover{border-color:var(--border2);}
+.pm-header{display:flex;align-items:center;gap:10px;margin-bottom:6px;}
+.pm-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.pm-name{font-size:13px;font-weight:700;}
+.pm-dates{font-size:11px;color:var(--muted);margin-bottom:10px;}
+.pm-bar-track{height:4px;background:var(--s3);border-radius:99px;overflow:hidden;}
+.pm-bar-fill{height:100%;border-radius:99px;transition:width .6s;}
+.pm-pct{font-size:10px;color:var(--muted);margin-top:5px;text-align:right;}
+
+.home-resources{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:0;}
+.res-card{padding:20px;background:var(--s1);border:1px solid var(--border);border-radius:var(--r);text-decoration:none;transition:all .2s;display:block;cursor:pointer;}
+.res-card:hover{border-color:var(--border2);transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,0.35);}
+.res-icon{font-size:26px;margin-bottom:10px;}
+.res-name{font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px;}
+.res-desc{font-size:11px;color:var(--muted);line-height:1.4;}
+
+/* DASHBOARD */
+.dash-wrap{padding:32px 44px;}
+
+/* Gauge */
+.gauge-wrap{display:flex;flex-direction:column;align-items:center;}
+.gauge-svg-el{transform:rotate(-90deg);}
+.gauge-center-el{text-align:center;}
+.gauge-score-el{font-size:36px;font-weight:900;letter-spacing:-2px;background:linear-gradient(135deg,var(--blue-l),var(--purple-l));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+
+/* Phase timeline */
+.timeline-bar{display:flex;border-radius:8px;overflow:hidden;height:32px;margin-top:6px;}
+.phase-block{display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;position:relative;transition:opacity .2s;}
+.phase-block:hover{opacity:.85;}
+.phase-lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px;}
+.today-marker{position:absolute;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 8px #fff;}
+
+/* Milestones */
+.milestone-row{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;}
+.ms-card{text-align:center;padding:14px 8px;background:var(--s2);border-radius:var(--r);border:1px solid var(--border);}
+.ms-lbl{font-size:10px;color:var(--muted);font-weight:700;margin-bottom:6px;}
+.ms-val{font-size:18px;font-weight:900;line-height:1;}
+.ms-sub{font-size:10px;color:var(--muted);margin-top:4px;}
+
+/* CALENDAR */
+.cal-wrap{padding:0 44px 40px;}
+.month-tabs{display:flex;gap:8px;margin-bottom:18px;}
+.month-tab{padding:8px 20px;border-radius:var(--rsm);cursor:pointer;font-size:13px;font-weight:600;transition:all .15s;border:1px solid var(--border);color:var(--muted2);background:var(--s1);user-select:none;}
+.month-tab:hover:not(.active){border-color:var(--border2);color:var(--text);}
+.month-tab.active{background:rgba(59,130,246,0.1);color:var(--blue-l);border-color:rgba(59,130,246,0.22);}
+.cal-legend{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px;}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted2);}
+.legend-dot{width:8px;height:8px;border-radius:3px;flex-shrink:0;}
+.cal-layout{display:grid;grid-template-columns:1fr 370px;gap:20px;align-items:start;}
+.cal-hdr{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:5px;}
+.cal-dn{text-align:center;font-size:10px;font-weight:700;color:var(--muted);padding:6px;text-transform:uppercase;letter-spacing:.07em;}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;}
+.cal-day{aspect-ratio:1;border-radius:var(--rsm);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:all .15s;position:relative;border:1px solid transparent;background:var(--s1);user-select:none;}
+.cal-day.empty{background:transparent;cursor:default;border:none;pointer-events:none;}
+.cal-day:not(.empty):hover{border-color:var(--border2);transform:scale(1.06);z-index:2;}
+.cal-day.selected{border-color:var(--blue)!important;box-shadow:0 0 0 2px rgba(59,130,246,0.25);z-index:3;}
+.cal-day.today-real{border-color:var(--yellow)!important;}
+.cal-dn-num{font-size:13px;font-weight:700;}
+.cal-dot{width:5px;height:5px;border-radius:50%;margin-top:3px;}
+.cal-day.p0{background:rgba(99,102,241,0.12);} .cal-day.p0 .cal-dn-num{color:#818cf8;}
+.cal-day.p1m{background:rgba(59,130,246,0.12);} .cal-day.p1m .cal-dn-num{color:var(--blue-l);}
+.cal-day.p1r{background:rgba(168,85,247,0.12);} .cal-day.p1r .cal-dn-num{color:var(--purple-l);}
+.cal-day.p2{background:rgba(249,115,22,0.10);} .cal-day.p2 .cal-dn-num{color:var(--orange-l);}
+.cal-day.p2t{background:rgba(239,68,68,0.15);} .cal-day.p2t .cal-dn-num{color:var(--red-l);}
+.cal-day.p3{background:rgba(34,197,94,0.10);} .cal-day.p3 .cal-dn-num{color:var(--green-l);}
+.cal-day.rst{background:rgba(107,114,128,0.08);} .cal-day.rst .cal-dn-num{color:var(--muted2);}
+
+/* Session panel */
+.session-panel{background:var(--s1);border:1px solid var(--border);border-radius:var(--rlg);padding:24px;position:sticky;top:24px;}
+.sp-empty{text-align:center;color:var(--muted);padding:50px 20px;}
+.sp-empty-icon{font-size:40px;margin-bottom:12px;}
+.sp-date-str{font-size:11px;color:var(--muted);margin-bottom:10px;font-weight:600;}
+.sp-phase-tag{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:800;padding:4px 10px;border-radius:99px;margin-bottom:12px;text-transform:uppercase;letter-spacing:.07em;}
+.sp-title{font-size:18px;font-weight:900;letter-spacing:-.3px;margin-bottom:10px;line-height:1.3;}
+.sp-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px;}
+.sp-chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;background:var(--s2);padding:4px 10px;border-radius:6px;color:var(--muted2);border:1px solid var(--border);}
+.sp-sec-title{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;margin-bottom:9px;}
+.sp-task{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--text2);margin-bottom:8px;line-height:1.4;}
+.sp-task-arr{color:var(--blue-l);font-weight:700;flex-shrink:0;}
+.sp-links-col{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;}
+.sp-link{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:var(--rsm);text-decoration:none;font-size:12px;font-weight:600;transition:all .15s;}
+.sp-tip{background:rgba(234,179,8,0.07);border:1px solid rgba(234,179,8,0.18);border-radius:var(--rsm);padding:12px 14px;font-size:11px;color:var(--yellow-l);line-height:1.5;}
+.sp-divider{height:1px;background:var(--border);margin:14px 0;}
+
+/* TOPICS */
+.topics-wrap{padding:0 44px 40px;}
+.topics-overview{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px;}
+.ov-card{padding:22px;border-radius:var(--r);border:1px solid var(--border);background:var(--s1);}
+.ov-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.ov-pct{font-size:38px;font-weight:900;letter-spacing:-1.5px;line-height:1;}
+.ov-count{font-size:12px;color:var(--muted2);background:var(--s2);padding:3px 10px;border-radius:99px;}
+.ov-lbl{font-size:12px;color:var(--muted2);margin-bottom:10px;}
+.ov-bar{height:6px;background:var(--s3);border-radius:99px;overflow:hidden;}
+.ov-fill{height:100%;border-radius:99px;transition:width .6s cubic-bezier(.4,0,.2,1);}
+.topics-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.topics-card{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:22px;}
+.tc-hdr{display:flex;align-items:center;gap:10px;margin-bottom:16px;}
+.tc-icon{font-size:20px;}
+.tc-title{font-size:16px;font-weight:800;}
+.tc-count{margin-left:auto;font-size:12px;color:var(--muted2);}
+.topic-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);}
+.topic-row:last-child{border-bottom:none;}
+.topic-check{width:20px;height:20px;border:2px solid var(--border2);border-radius:5px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;flex-shrink:0;font-size:12px;font-weight:700;color:#fff;user-select:none;}
+.topic-check:hover{border-color:var(--blue);}
+.topic-name{font-size:13px;font-weight:500;flex:1;}
+.topic-name.done{text-decoration:line-through;color:var(--muted);}
+.topic-week{font-size:11px;color:var(--muted);white-space:nowrap;}
+
+/* SCORES */
+.scores-wrap{padding:0 44px 40px;}
+.score-inputs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;}
+.si-card{background:var(--s2);border:1px solid var(--border);border-radius:var(--r);padding:16px;transition:border-color .2s;}
+.si-lbl{font-size:11px;font-weight:700;color:var(--muted);margin-bottom:3px;}
+.si-target{font-size:10px;color:var(--muted);margin-bottom:8px;}
+.si-input{width:100%;background:var(--s3);border:1px solid var(--border2);border-radius:var(--rsm);color:var(--text);font-family:inherit;font-size:22px;font-weight:900;text-align:center;padding:10px 6px;outline:none;transition:border-color .15s;letter-spacing:-.5px;}
+.si-input:focus{border-color:var(--blue);}
+.si-input::placeholder{color:var(--muted);font-size:18px;}
+.chart-container{height:280px;position:relative;}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.78);z-index:500;backdrop-filter:blur(6px);align-items:center;justify-content:center;}
+.modal-overlay.open{display:flex;animation:mIn .2s ease;}
+@keyframes mIn{from{opacity:0;}to{opacity:1;}}
+.modal-box{background:var(--s1);border:1px solid var(--border3);border-radius:var(--rlg);padding:36px;width:360px;animation:mbIn .22s cubic-bezier(.34,1.56,.64,1);}
+@keyframes mbIn{from{transform:scale(.9) translateY(10px);opacity:0;}to{transform:none;opacity:1;}}
+.modal-box h2{font-size:20px;font-weight:900;margin-bottom:6px;letter-spacing:-.4px;}
+.modal-box p{font-size:13px;color:var(--muted2);margin-bottom:22px;}
+.modal-input{width:100%;background:var(--s2);border:1px solid var(--border2);border-radius:var(--r);color:var(--text);font-family:inherit;font-size:34px;font-weight:900;text-align:center;padding:16px;outline:none;margin-bottom:18px;letter-spacing:-1px;transition:border-color .15s;}
+.modal-input:focus{border-color:var(--blue);}
+.modal-btns{display:flex;gap:10px;}
+.btn-save{padding:12px 22px;border-radius:var(--rsm);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:all .15s;border:none;flex:1;background:linear-gradient(135deg,var(--blue),#7c3aed);color:#fff;box-shadow:0 4px 14px rgba(59,130,246,0.3);}
+.btn-save:hover{box-shadow:0 6px 20px rgba(59,130,246,0.4);transform:translateY(-1px);}
+.btn-cancel{padding:12px 22px;border-radius:var(--rsm);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:all .15s;flex:1;background:var(--s2);color:var(--muted2);border:1px solid var(--border2);}
+.btn-cancel:hover{color:var(--text);border-color:var(--border3);}
+
+/* PAGE TOP */
+.page-top{padding:32px 44px 0;margin-bottom:24px;}
+.page-top h1{font-size:28px;font-weight:900;letter-spacing:-.8px;}
+.page-top p{color:var(--muted2);margin-top:5px;font-size:13px;}
+
+
+.link-btn.book{background:rgba(251,191,36,0.1);color:#fbbf24;border-color:rgba(251,191,36,0.2);}
+.link-btn.book:hover{background:rgba(251,191,36,0.2);transform:translateY(-1px);}
+.divider{height:1px;background:var(--border);margin:20px 0;}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div id="sidebar">
+  <div class="sb-logo">
+    <div class="sb-logo-row">
+      <div class="sb-icon">🎯</div>
+      <div class="sb-title">SAT 1600</div>
+    </div>
+    <div class="sb-sub">Dudu's Ivy League Mission</div>
+  </div>
+  <nav class="sb-nav">
+    <div class="sb-section">Main</div>
+    <div class="nav-item active" onclick="showView('home',this)"><span class="nav-icon">🏠</span>Home</div>
+    <div class="nav-item" onclick="showView('dashboard',this)"><span class="nav-icon">📊</span>Dashboard</div>
+    <div class="nav-divider"></div>
+    <div class="sb-section">Study</div>
+    <div class="nav-item" onclick="showView('calendar',this)"><span class="nav-icon">📅</span>Calendar</div>
+    <div class="nav-item" onclick="showView('topics',this)"><span class="nav-icon">✅</span>Topics</div>
+    <div class="nav-item" onclick="showView('scores',this)"><span class="nav-icon">📈</span>Score Tracker</div>
+    <div class="nav-divider"></div>
+    <div class="sb-section">Resources</div>
+    <div class="nav-item" onclick="window.open('https://bluebook.collegeboard.org','_blank')"><span class="nav-icon">📝</span>Bluebook</div>
+    <div class="nav-item" onclick="window.open('https://www.khanacademy.org/test-prep/digital-sat','_blank')"><span class="nav-icon">🎓</span>Khan Academy</div>
+    <div class="nav-item" onclick="window.open('https://www.desmos.com/calculator','_blank')"><span class="nav-icon">📐</span>Desmos</div>
+    <div class="nav-item" onclick="window.open('https://www.collegeboard.org','_blank')"><span class="nav-icon">🏫</span>College Board</div>
+  </nav>
+  <div class="sb-score-widget">
+    <div class="ssw-lbl">Current Score</div>
+    <div class="ssw-scores">
+      <div class="ssw-curr" id="sb-score">1100</div>
+      <div class="ssw-sep">/</div>
+      <div class="ssw-tgt">1600</div>
+    </div>
+    <div class="ssw-bar"><div class="ssw-bar-fill" id="sb-bar" style="width:0%"></div></div>
+    <button class="ssw-btn" onclick="openModal()">✏️ Update score</button>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+
+<!-- HOME -->
+<div class="view active" id="view-home">
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="hero-tag">🚀 Sep 5, 2026 · September SAT</div>
+        <div class="hero-title">From 1100 to<br><span class="hl">1600. Period.</span></div>
+        <div class="hero-sub">Ivy League, Stanford, MIT. The plan is built, the calendar is set. Every day moves you closer. Let's go.</div>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="showView('calendar',document.querySelector('[onclick*=calendar]'))">📅 Today's Session</button>
+          <button class="btn-ghost" onclick="showView('scores',document.querySelector('[onclick*=scores]'))">📈 Track Scores</button>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-gauge-wrap">
+          <svg class="hero-gauge-svg" width="190" height="190" viewBox="0 0 190 190">
+            <defs>
+              <linearGradient id="hg" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#3b82f6"/>
+                <stop offset="100%" stop-color="#a855f7"/>
+              </linearGradient>
+            </defs>
+            <circle fill="none" stroke="#1e2535" stroke-width="10" cx="95" cy="95" r="82"/>
+            <circle id="hero-gauge-circle" fill="none" stroke="url(#hg)" stroke-width="10" stroke-linecap="round"
+              cx="95" cy="95" r="82" stroke-dasharray="515.22" stroke-dashoffset="515.22"/>
+          </svg>
+          <div class="hero-gauge-center">
+            <div class="hero-gauge-score" id="hero-score">1100</div>
+            <div class="hero-gauge-sub">/ 1600 goal</div>
+          </div>
+        </div>
+        <div class="hero-countdown">
+          <div class="countdown-num" id="countdown-num">—</div>
+          <div class="countdown-lbl">Days to SAT</div>
+          <div class="countdown-date">September 5, 2026</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats row -->
+  <div class="home-stats">
+    <div class="hs-card">
+      <div class="hs-num" id="hs-score" style="background:linear-gradient(135deg,var(--blue-l),var(--purple-l));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">1100</div>
+      <div class="hs-lbl">Current Score</div>
+      <div class="hs-sub">Starting point</div>
+    </div>
+    <div class="hs-card">
+      <div class="hs-num" id="hs-gap" style="color:var(--orange-l);">500</div>
+      <div class="hs-lbl">Points to Close</div>
+      <div class="hs-sub">Gap to 1600</div>
+    </div>
+    <div class="hs-card">
+      <div class="hs-num" id="hs-days" style="color:var(--yellow-l);">—</div>
+      <div class="hs-lbl">Days Remaining</div>
+      <div class="hs-sub">Until September 5</div>
+    </div>
+    <div class="hs-card">
+      <div class="hs-num" style="color:var(--green-l);">90+</div>
+      <div class="hs-lbl">Study Sessions</div>
+      <div class="hs-sub">Full plan loaded</div>
+    </div>
+  </div>
+
+  <!-- Body -->
+  <div class="home-body">
+    <div class="home-main-grid">
+      <!-- Today -->
+      <div>
+        <div class="section-hdr">Today's Mission</div>
+        <div id="home-today-card"></div>
+      </div>
+      <!-- Phases -->
+      <div>
+        <div class="section-hdr">Study Phases</div>
+        <div class="phase-card" id="home-phases"></div>
+      </div>
+    </div>
+    <!-- Resources -->
+    <div class="section-hdr">Quick Resources</div>
+    <div class="home-resources">
+      <a class="res-card" href="https://bluebook.collegeboard.org" target="_blank">
+        <div class="res-icon">📝</div>
+        <div class="res-name">Bluebook</div>
+        <div class="res-desc">Official SAT practice tests by College Board</div>
+      </a>
+      <a class="res-card" href="https://www.khanacademy.org/test-prep/digital-sat" target="_blank">
+        <div class="res-icon">🎓</div>
+        <div class="res-name">Khan Academy SAT</div>
+        <div class="res-desc">Free practice, lessons, and full-length tests</div>
+      </a>
+      <a class="res-card" href="https://www.desmos.com/calculator" target="_blank">
+        <div class="res-icon">📐</div>
+        <div class="res-name">Desmos</div>
+        <div class="res-desc">Built-in calculator for the SAT math section</div>
+      </a>
+      <a class="res-card" href="https://www.collegeboard.org" target="_blank">
+        <div class="res-icon">🏫</div>
+        <div class="res-name">College Board</div>
+        <div class="res-desc">Register for the SAT, check your score reports</div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div class="view" id="view-dashboard">
+  <div class="page-top">
+    <h1>Dashboard</h1>
+    <p id="dash-date">Loading...</p>
+  </div>
+  <div class="dash-wrap" style="padding-top:0;">
+    <div class="grid4" style="margin-bottom:16px;">
+      <div class="card stat-card">
+        <div class="card-title">Current Score</div>
+        <div class="stat-num" id="d-score" style="background:linear-gradient(135deg,var(--blue-l),var(--purple-l));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">1100</div>
+        <div class="stat-lbl">Starting point</div>
+      </div>
+      <div class="card stat-card">
+        <div class="card-title">Target</div>
+        <div class="stat-num" style="color:var(--green-l);">1600</div>
+        <div class="stat-lbl">Perfect score</div>
+      </div>
+      <div class="card stat-card">
+        <div class="card-title">Gap</div>
+        <div class="stat-num" id="d-gap" style="color:var(--orange-l);">500</div>
+        <div class="stat-lbl">Points to close</div>
+      </div>
+      <div class="card stat-card">
+        <div class="card-title">Days Until SAT</div>
+        <div class="stat-num" id="d-days" style="color:var(--yellow-l);">—</div>
+        <div class="stat-lbl">Sep 5, 2026</div>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-bottom:16px;">
+      <div id="dash-today-card"></div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <div class="card">
+          <div class="card-title">Progress to 1600</div>
+          <div class="gauge-wrap">
+            <div style="position:relative;display:inline-flex;align-items:center;justify-content:center;">
+              <svg class="gauge-svg-el" width="160" height="160" viewBox="0 0 160 160">
+                <defs>
+                  <linearGradient id="gg" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#3b82f6"/>
+                    <stop offset="100%" stop-color="#a855f7"/>
+                  </linearGradient>
+                </defs>
+                <circle fill="none" stroke="#1e2535" stroke-width="9" cx="80" cy="80" r="68"/>
+                <circle id="dash-gauge" fill="none" stroke="url(#gg)" stroke-width="9" stroke-linecap="round"
+                  cx="80" cy="80" r="68" stroke-dasharray="427.26" stroke-dashoffset="427.26"/>
+              </svg>
+              <div class="gauge-center-el" style="position:absolute;text-align:center;">
+                <div class="gauge-score-el" id="d-gauge-score">1100</div>
+                <div style="font-size:11px;color:var(--muted2);">/ 1600</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Study Phases</div>
+          <div class="timeline-bar" id="dash-timeline"></div>
+          <div style="display:flex;gap:14px;margin-top:10px;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted2);"><div style="width:8px;height:8px;border-radius:2px;background:#6366f1;"></div>Phase 0</div>
+            <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted2);"><div style="width:8px;height:8px;border-radius:2px;background:#3b82f6;"></div>Math</div>
+            <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted2);"><div style="width:8px;height:8px;border-radius:2px;background:#a855f7;"></div>R&amp;W</div>
+            <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted2);"><div style="width:8px;height:8px;border-radius:2px;background:#f97316;"></div>Intensive</div>
+            <div style="display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted2);"><div style="width:8px;height:8px;border-radius:2px;background:#22c55e;"></div>Peak</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Score Milestones</div>
+      <div class="milestone-row" id="dash-milestones"></div>
+    </div>
+  </div>
+</div>
+
+<!-- CALENDAR -->
+<div class="view" id="view-calendar">
+  <div class="page-top">
+    <h1>Study Calendar</h1>
+    <p>Click any day to see exactly what to study and which resources to open.</p>
+  </div>
+  <div class="cal-wrap">
+    <div class="cal-legend">
+      <div class="legend-item"><div class="legend-dot" style="background:rgba(99,102,241,0.6)"></div>Phase 0</div>
+      <div class="legend-item"><div class="legend-dot" style="background:rgba(59,130,246,0.6)"></div>Math</div>
+      <div class="legend-item"><div class="legend-dot" style="background:rgba(168,85,247,0.6)"></div>R&amp;W</div>
+      <div class="legend-item"><div class="legend-dot" style="background:rgba(239,68,68,0.7)"></div>Test Day</div>
+      <div class="legend-item"><div class="legend-dot" style="background:rgba(249,115,22,0.6)"></div>Intensive</div>
+      <div class="legend-item"><div class="legend-dot" style="background:rgba(34,197,94,0.6)"></div>Peak</div>
+      <div class="legend-item"><div class="legend-dot" style="background:rgba(107,114,128,0.4)"></div>Rest</div>
+    </div>
+    <div class="month-tabs" id="month-tabs"></div>
+    <div class="cal-layout">
+      <div>
+        <div class="cal-hdr">
+          <div class="cal-dn">Sun</div><div class="cal-dn">Mon</div><div class="cal-dn">Tue</div>
+          <div class="cal-dn">Wed</div><div class="cal-dn">Thu</div><div class="cal-dn">Fri</div><div class="cal-dn">Sat</div>
+        </div>
+        <div class="cal-grid" id="cal-grid"></div>
+      </div>
+      <div class="session-panel" id="session-panel">
+        <div class="sp-empty">
+          <div class="sp-empty-icon">📅</div>
+          <div style="font-size:13px;line-height:1.6;">Click any day to see<br>your study session</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOPICS -->
+<div class="view" id="view-topics">
+  <div class="page-top">
+    <h1>Topic Progress</h1>
+    <p>Check off topics as you master them. Progress saves automatically.</p>
+  </div>
+  <div class="topics-wrap">
+    <div class="topics-overview" id="topics-overview"></div>
+    <div class="topics-grid" id="topics-grid"></div>
+  </div>
+</div>
+
+<!-- SCORES -->
+<div class="view" id="view-scores">
+  <div class="page-top">
+    <h1>Score Tracker</h1>
+    <p>Log every practice test. Watch your score climb to 1600.</p>
+  </div>
+  <div class="scores-wrap">
+    <div class="card" style="margin-bottom:16px;">
+      <div class="card-title">Practice Test Scores</div>
+      <div class="score-inputs-grid" id="score-inputs"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Score Progression</div>
+      <div class="chart-container"><canvas id="scoreChart"></canvas></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- #main -->
+
+<!-- MODAL -->
+<div class="modal-overlay" id="score-modal">
+  <div class="modal-box">
+    <h2>Update Score</h2>
+    <p>Enter your most recent practice test score (400–1600)</p>
+    <input class="modal-input" id="modal-input" type="number" min="400" max="1600" placeholder="1280">
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-save" onclick="saveScore()">Save Score</button>
+    </div>
+  </div>
+</div>
+
+<script>
+
+// === BOOK REFERENCES ===
+const BOOK_REFS = {
+  "2026-06-12":[{label:"College Panda: Linear Equations & Word Problems",url:"https://thecollegepanda.com/books/",icon:"📚"}],
+  "2026-06-13":[{label:"College Panda: Lines & Linear Models",url:"https://thecollegepanda.com/books/",icon:"📚"}],
+  "2026-06-14":[{label:"College Panda: Systems of Equations",url:"https://thecollegepanda.com/books/",icon:"📚"}],
+  "2026-06-15":[{label:"College Panda: Inequalities",url:"https://thecollegepanda.com/books/",icon:"📚"}],
+  "2026-06-16":[{label:"College Panda: Word Problems & Constructing Models",url:"https://thecollegepanda.com/books/",icon:"📚"}],
+  "2026-06-17":[{label:"College Panda: Lines & Interpreting Functions",url:"https://thecollegepanda.com/books/",icon:"📚"}],
+  "2026-06-19":[{label:"College Panda: Proportions & Rates",url:"https://thecollegepanda.com/books/",icon:"📚"}],
+  "2026-06-20":[{label:"College Panda: Percents",url:"https://thecollegepanda.com/books/",icon:"📚"}],
+  "2026-06-21":[{label:"College Panda: Statistics I — Mean, Median & SD",url:"https://thecollegepanda.com/books/",icon:"📚"}],
+  "2026-06-22":[{label:"College Panda: Reading Charts & Data",url:"https://thecollegepanda.com/books/",icon:"📚"}],
+  "2026-06-23":[{label:"College Panda: Probability",url:"https://thecollegepanda.com/books/",icon:"📚"}],
+  "2026-06-25":[{label:"College Panda: Quadratics — Factoring",url:"https://thecollegepanda.com/books/",icon:"📚"}],
+  "2026-06-26":[{label:"College Panda: Quadratics — Formula & Discriminant",url:"https://thecollegepanda.com/books/",icon:"📚"}],
+  "2026-06-27":[{label:"College Panda: Quadratics — Vertex Form",url:"https://thecollegepanda.com/books/",icon:"📚"}],
+  "2026-06-28":[{label:"College Panda: Systems with Quadratics",url:"https://thecollegepanda.com/books/",icon:"📚"}],
+  "2026-06-29":[{label:"College Panda: Polynomials",url:"https://thecollegepanda.com/books/",icon:"📚"}],
+  "2026-07-01":[{label:"College Panda: Functions",url:"https://thecollegepanda.com/books/",icon:"📚"}],
+  "2026-07-02":[{label:"College Panda: Functions — Transformations",url:"https://thecollegepanda.com/books/",icon:"📚"}],
+  "2026-07-03":[{label:"College Panda: Exponential vs. Linear Growth",url:"https://thecollegepanda.com/books/",icon:"📚"}],
+  "2026-07-04":[{label:"College Panda: Radicals & Rational Exponents",url:"https://thecollegepanda.com/books/",icon:"📚"}],
+  "2026-07-05":[{label:"College Panda: Absolute Value",url:"https://thecollegepanda.com/books/",icon:"📚"}],
+  "2026-07-07":[{label:"Erica Meltzer Grammar: Punctuation — Sentence Boundaries",url:"https://www.ericameltzerbooks.com/",icon:"📗"}],
+  "2026-07-08":[{label:"Erica Meltzer Grammar: Conjunctions & Run-ons",url:"https://www.ericameltzerbooks.com/",icon:"📗"}],
+  "2026-07-09":[{label:"Erica Meltzer Grammar: Subject-Verb Agreement",url:"https://www.ericameltzerbooks.com/",icon:"📗"}],
+  "2026-07-10":[{label:"Erica Meltzer Grammar: Pronouns",url:"https://www.ericameltzerbooks.com/",icon:"📗"}],
+  "2026-07-11":[{label:"Erica Meltzer Grammar: Modifiers + Parallel Structure",url:"https://www.ericameltzerbooks.com/",icon:"📗"}],
+  "2026-07-13":[{label:"Erica Meltzer Critical Reader: Vocabulary in Context",url:"https://www.ericameltzerbooks.com/",icon:"📗"}],
+  "2026-07-14":[{label:"Erica Meltzer Critical Reader: Function Questions",url:"https://www.ericameltzerbooks.com/",icon:"📗"}],
+  "2026-07-15":[{label:"Erica Meltzer Critical Reader: Transitions & Logical Completion",url:"https://www.ericameltzerbooks.com/",icon:"📗"}],
+  "2026-07-16":[{label:"Erica Meltzer Critical Reader: Rhetorical Synthesis",url:"https://www.ericameltzerbooks.com/",icon:"📗"}],
+  "2026-07-17":[{label:"Erica Meltzer Critical Reader: Command of Evidence",url:"https://www.ericameltzerbooks.com/",icon:"📗"}],
+  "2026-07-19":[{label:"Erica Meltzer Critical Reader: Main Point & Inference",url:"https://www.ericameltzerbooks.com/",icon:"📗"}],
+  "2026-07-20":[{label:"Erica Meltzer Critical Reader: Charts & Quantitative Evidence",url:"https://www.ericameltzerbooks.com/",icon:"📗"}],
+  "2026-07-21":[{label:"Erica Meltzer Critical Reader: Paired Passages & Cross-Text",url:"https://www.ericameltzerbooks.com/",icon:"📗"}],
+  "2026-07-23":[{label:"College Panda: Review your weakest chapter",url:"https://thecollegepanda.com/books/",icon:"📚"}],
+  "2026-07-24":[{label:"College Panda: Geometry — Lines, Angles & Triangles",url:"https://thecollegepanda.com/books/",icon:"📚"}],
+  "2026-07-30":[{label:"College Panda: Review top 2 weak chapters",url:"https://thecollegepanda.com/books/",icon:"📚"}],
+  "2026-07-31":[{label:"Erica Meltzer Grammar: Review weakest grammar chapter",url:"https://www.ericameltzerbooks.com/",icon:"📗"},{label:"Erica Meltzer Critical Reader: Review weakest reading chapter",url:"https://www.ericameltzerbooks.com/",icon:"📗"}],
+  "2026-08-04":[{label:"College Panda: Algebra — Challenge Problems",url:"https://thecollegepanda.com/books/",icon:"📚"}],
+  "2026-08-05":[{label:"College Panda: Quadratics & Functions — Hard Problems",url:"https://thecollegepanda.com/books/",icon:"📚"}],
+  "2026-08-06":[{label:"College Panda: Statistics II + Geometry overview",url:"https://thecollegepanda.com/books/",icon:"📚"}],
+  "2026-08-07":[{label:"College Panda: Geometry — Circles & Triangles",url:"https://thecollegepanda.com/books/",icon:"📚"},{label:"College Panda: Trigonometry",url:"https://thecollegepanda.com/books/",icon:"📚"}],
+  "2026-08-11":[{label:"Erica Meltzer Critical Reader: Advanced Inference",url:"https://www.ericameltzerbooks.com/",icon:"📗"}],
+  "2026-08-12":[{label:"Erica Meltzer Grammar: Advanced Conventions",url:"https://www.ericameltzerbooks.com/",icon:"📗"}],
+  "2026-08-13":[{label:"Erica Meltzer Critical Reader: Vocabulary in Context — Hard",url:"https://www.ericameltzerbooks.com/",icon:"📗"},{label:"Erica Meltzer Critical Reader: Craft & Structure",url:"https://www.ericameltzerbooks.com/",icon:"📗"}],
+  "2026-08-14":[{label:"Erica Meltzer: Re-read your single weakest chapter",url:"https://www.ericameltzerbooks.com/",icon:"📗"}],
+  "2026-08-17":[{label:"Erica Meltzer: Weakest chapter — second pass",url:"https://www.ericameltzerbooks.com/",icon:"📗"}],
+  "2026-08-18":[{label:"College Panda: Geometry — full review",url:"https://thecollegepanda.com/books/",icon:"📚"}],
+  "2026-08-19":[{label:"Erica Meltzer Critical Reader: Rhetorical Synthesis mastery",url:"https://www.ericameltzerbooks.com/",icon:"📗"}],
+  "2026-08-21":[{label:"Erica Meltzer Critical Reader: Cross-Text Connections",url:"https://www.ericameltzerbooks.com/",icon:"📗"}],
+};
+// ═══ DATA ═══
+const SAT_DATE = new Date('2026-09-05T00:00:00');
+const START_DATE = new Date('2026-06-10T00:00:00');
+
+const SESSIONS = {
+  "2026-06-10":{phase:0,title:"Diagnostic Test #1 (FULL)",type:"test",subject:"both",duration:"3.5 hrs",tasks:["Open Bluebook → Practice → Full Test","Complete all 4 modules without stopping","Record score by section after finishing","Note your R&W and Math breakdown"],links:[{label:"Open Bluebook",url:"https://bluebook.collegeboard.org",color:"blue"}],tip:"This is your baseline — not your ceiling. Don't judge the score, just collect the data."},
+  "2026-06-11":{phase:0,title:"Score Analysis + Study System Setup",type:"review",subject:"both",duration:"3 hrs",tasks:["Categorize every wrong answer by topic type","Build your Priority List — top 5 weakest areas","Set up your Error Log (Google Doc or notebook)","Register for September SAT if not done yet!"],links:[{label:"Khan Academy SAT",url:"https://www.khanacademy.org/test-prep/v2-sat-math",color:"green"},{label:"Register SAT",url:"https://www.collegeboard.org",color:"blue"}],tip:"Your error log is your most important tool. Keep it updated every single session."},
+  "2026-06-12":{phase:1,title:"Math: Linear Equations (1 variable)",type:"concept",subject:"math",duration:"1.5 hrs",tasks:["Watch Khan Academy: Linear equations in one variable","Do 25 practice questions on Khan Academy","Log every wrong answer in your Error Log"],links:[{label:"Khan Academy",url:"https://www.khanacademy.org/test-prep/v2-sat-math/x0fcc98a58ba3bea7:algebra-easier",color:"blue"}],tip:"Goal: solve any linear equation without hesitation. Speed matters."},
+  "2026-06-13":{phase:1,title:"Math: Linear Equations (2 variables)",type:"concept",subject:"math",duration:"1.5 hrs",tasks:["Study slope-intercept form y=mx+b","Practice graphing lines and reading slope","25 questions on Khan Academy + College Panda Ch.1"],links:[{label:"Khan Academy",url:"https://www.khanacademy.org/test-prep/v2-sat-math/x0fcc98a58ba3bea7:algebra-easier",color:"blue"}],tip:"On the SAT, slope = rate of change in context (e.g. $3.50 per hour). Practice reading that language."},
+  "2026-06-14":{phase:1,title:"Math: Systems of Equations",type:"concept",subject:"math",duration:"1.5 hrs",tasks:["Practice substitution AND elimination methods","25 questions including word problems","Know: same slope + different intercept = no solution"],links:[{label:"Khan Academy",url:"https://www.khanacademy.org/test-prep/v2-sat-math/x0fcc98a58ba3bea7:algebra-easier",color:"blue"}],tip:"For 'no solution / infinite solutions' questions: check if equations are proportional."},
+  "2026-06-15":{phase:1,title:"Math: Linear Inequalities",type:"concept",subject:"math",duration:"1.5 hrs",tasks:["Solve linear inequalities with all operations","20 questions on Khan Academy","Practice graphing on number line and coordinate plane"],links:[{label:"Khan Academy",url:"https://www.khanacademy.org/test-prep/v2-sat-math/x0fcc98a58ba3bea7:algebra-easier",color:"blue"}],tip:"CRITICAL: Flip the inequality sign when multiplying/dividing by a NEGATIVE number."},
+  "2026-06-16":{phase:1,title:"Math: Word Problems + Linear Models",type:"concept",subject:"math",duration:"1.5 hrs",tasks:["Translate 20 word problems into equations","Always: Define variable → Write equation → Solve","Practice mixture, rate, and cost problems"],links:[{label:"Khan Academy",url:"https://www.khanacademy.org/test-prep/v2-sat-math/x0fcc98a58ba3bea7:algebra-medium",color:"blue"}],tip:"Never solve word problems in your head. Always write the equation."},
+  "2026-06-17":{phase:1,title:"Math: Interpreting Linear Functions",type:"concept",subject:"math",duration:"1.5 hrs",tasks:["Practice interpreting slope and y-intercept in context","20 questions — Khan Academy Linear Models section","Focus on: what does each number in the equation represent?"],links:[{label:"Khan Academy",url:"https://www.khanacademy.org/test-prep/v2-sat-math/x0fcc98a58ba3bea7:algebra-medium",color:"blue"}],tip:"'What does 3.5 represent in C=3.5h+20?' → slope = rate, y-intercept = initial value."},
+  "2026-06-18":{phase:1,title:"TIMED PRACTICE: Algebra Module (35 min)",type:"practice",subject:"math",duration:"1.5 hrs",tasks:["Khan Academy SAT → timed Math section (35 min strict)","Review every answer — right AND wrong","Update error log with patterns"],links:[{label:"Khan Academy",url:"https://www.khanacademy.org/test-prep/v2-sat-math/x0fcc98a58ba3bea7:algebra-medium",color:"blue"}],tip:"Speed check: can you solve easy algebra questions in under 60 seconds? That's the goal."},
+  "2026-06-19":{phase:1,title:"Math: Ratios, Rates & Proportions",type:"concept",subject:"math",duration:"1.5 hrs",tasks:["Study ratios, unit rates, proportional relationships","25 questions on Khan Academy","Practice unit conversion: always label and cancel units"],links:[{label:"Khan Academy",url:"https://www.khanacademy.org/test-prep/v2-sat-math/x0fcc98a58ba3bea7:problem-solving-and-data-analysis-easier",color:"blue"}],tip:"Unit conversion: (miles/hour) × (hours) = miles. Always label units and cancel them."},
+  "2026-06-20":{phase:1,title:"Math: Percentages & Percent Change",type:"concept",subject:"math",duration:"1.5 hrs",tasks:["Memorize: percent change = (new−old)/old × 100","Practice multi-step percent problems","25 questions from percentage chapter"],links:[{label:"Khan Academy",url:"https://www.khanacademy.org/test-prep/v2-sat-math/x0fcc98a58ba3bea7:problem-solving-and-data-analysis-easier",color:"blue"}],tip:"Multiplier for 20% increase = 1.20, for 15% decrease = 0.85. Use multipliers for multi-step problems."},
+  "2026-06-21":{phase:1,title:"Math: Statistics (Mean, Median, SD)",type:"concept",subject:"math",duration:"1.5 hrs",tasks:["Study mean, median, mode, range, standard deviation","25 questions on Khan Academy Statistics","Focus on effect of outliers on mean vs. median"],links:[{label:"Khan Academy",url:"https://www.khanacademy.org/test-prep/v2-sat-math/x0fcc98a58ba3bea7:problem-solving-and-data-analysis-easier",color:"blue"}],tip:"Outlier added: median changes LESS than mean. Larger SD = more spread out data."},
+  "2026-06-22":{phase:1,title:"Math: Data Interpretation (Charts & Tables)",type:"concept",subject:"math",duration:"1.5 hrs",tasks:["Practice reading scatter plots, bar charts, histograms","20 questions — Khan Academy Data and Statistics","Study line of best fit interpretation"],links:[{label:"Khan Academy",url:"https://www.khanacademy.org/test-prep/v2-sat-math/x0fcc98a58ba3bea7:problem-solving-and-data-analysis-easier",color:"blue"}],tip:"Line of best fit = a linear model. Read slope (rate) and y-intercept (initial) from graphs."},
+  "2026-06-23":{phase:1,title:"Math: Probability",type:"concept",subject:"math",duration:"1.5 hrs",tasks:["Study basic probability = favorable/total","Practice conditional probability with two-way tables","20 questions on Khan Academy probability section"],links:[{label:"Khan Academy",url:"https://www.khanacademy.org/test-prep/v2-sat-math/x0fcc98a58ba3bea7:problem-solving-and-data-analysis-easier",color:"blue"}],tip:"Two-way table probability: just read the right cell and divide by the right total."},
+  "2026-06-24":{phase:1,title:"TIMED PRACTICE: Data & Stats Module",type:"practice",subject:"math",duration:"1.5 hrs",tasks:["Timed Khan Academy Problem Solving & Data section (35 min)","Full review of every question after","Update error log — which data question types still missing?"],links:[{label:"Khan Academy",url:"https://www.khanacademy.org/test-prep/v2-sat-math/x0fcc98a58ba3bea7:problem-solving-and-data-analysis-medium",color:"blue"}],tip:"Can you handle ratios, percentages, stats, and charts with confidence?"},
+  "2026-06-25":{phase:1,title:"Math: Factoring Quadratics",type:"concept",subject:"math",duration:"1.5 hrs",tasks:["Practice GCF, difference of squares, trinomial factoring","25 problems — College Panda + Khan Academy","Identify which method to use instantly"],links:[{label:"Khan Academy",url:"https://www.khanacademy.org/test-prep/v2-sat-math/x0fcc98a58ba3bea7:algebra-harder",color:"blue"}],tip:"Factoring is faster than the quadratic formula. If it doesn't factor cleanly → use the formula."},
+  "2026-06-26":{phase:1,title:"Math: Quadratic Formula & Discriminant",type:"concept",subject:"math",duration:"1.5 hrs",tasks:["Memorize: x = (−b ± √(b²−4ac)) / 2a","Discriminant: + = 2 real roots, 0 = 1 root, − = no real roots","25 questions mixing factoring + formula"],links:[{label:"Khan Academy",url:"https://www.khanacademy.org/test-prep/v2-sat-math/x0fcc98a58ba3bea7:algebra-harder",color:"blue"}],tip:"'How many real solutions?' → just compute the discriminant. 1-step answer."},
+  "2026-06-27":{phase:1,title:"Math: Vertex Form & Parabola Properties",type:"concept",subject:"math",duration:"1.5 hrs",tasks:["Master f(x) = a(x−h)² + k where (h,k) is the vertex","25 questions — College Panda + Khan Academy","Practice converting between standard and vertex form"],links:[{label:"Khan Academy",url:"https://www.khanacademy.org/test-prep/v2-sat-math/x0fcc98a58ba3bea7:algebra-harder",color:"blue"}],tip:"'What is the minimum value?' = k from vertex form. 'At what x?' = h. Master this instantly."},
+  "2026-06-28":{phase:1,title:"Math: Linear + Quadratic Systems",type:"concept",subject:"math",duration:"1.5 hrs",tasks:["Substitute linear equation into quadratic","20 questions — systems chapter","Use Desmos to verify intersections"],links:[{label:"Khan Academy",url:"https://www.khanacademy.org/test-prep/v2-sat-math/x0fcc98a58ba3bea7:algebra-harder",color:"blue"},{label:"Desmos",url:"https://www.desmos.com/calculator",color:"green"}],tip:"On test day: graph both equations in Desmos and read the intersection. Huge time-saver."},
+  "2026-06-29":{phase:1,title:"Math: Polynomial Operations",type:"concept",subject:"math",duration:"1.5 hrs",tasks:["Practice FOIL and polynomial multiplication","Memorize: (a+b)²=a²+2ab+b², (a+b)(a−b)=a²−b²","25 questions"],links:[{label:"Khan Academy",url:"https://www.khanacademy.org/test-prep/v2-sat-math/x0fcc98a58ba3bea7:algebra-harder",color:"blue"}],tip:"Memorize the special product patterns — SAT uses them frequently as shortcuts."},
+  "2026-06-30":{phase:1,title:"TIMED PRACTICE: Quadratics Module",type:"practice",subject:"math",duration:"1.5 hrs",tasks:["Timed Advanced Math section — 35 min strict","Full review after. Update error log.","Shaky on factoring or vertex form? Add 30 min drills."],links:[{label:"Khan Academy",url:"https://www.khanacademy.org/test-prep/v2-sat-math/x0fcc98a58ba3bea7:algebra-harder",color:"blue"}],tip:"Quadratics should feel mechanical by now. Factoring → formula → vertex form, all automatic."},
+  "2026-07-01":{phase:1,title:"Math: Function Notation, Domain & Range",type:"concept",subject:"math",duration:"1.5 hrs",tasks:["Practice f(x), evaluating f(2), f(a+1), f(f(x))","25 questions — Khan Academy Functions unit","Study domain and range from graphs"],links:[{label:"Khan Academy",url:"https://www.khanacademy.org/test-prep/v2-sat-math/x0fcc98a58ba3bea7:advanced-math-harder",color:"blue"}],tip:"f(g(2)): evaluate g(2) first, then plug into f. Composite functions are straightforward once automatic."},
+  "2026-07-02":{phase:1,title:"Math: Function Transformations",type:"concept",subject:"math",duration:"1.5 hrs",tasks:["f(x)+k = shift up, f(x+h) = shift LEFT (counterintuitive!)","25 transformation questions","−f(x) = reflect over x-axis, f(−x) = reflect over y-axis"],links:[{label:"Khan Academy",url:"https://www.khanacademy.org/test-prep/v2-sat-math/x0fcc98a58ba3bea7:advanced-math-harder",color:"blue"}],tip:"WATCH OUT: f(x+2) shifts LEFT, not right. Drill this until it's automatic."},
+  "2026-07-03":{phase:1,title:"Math: Exponential Functions",type:"concept",subject:"math",duration:"1.5 hrs",tasks:["Study f(x) = a·bˣ: a = initial value, b = growth factor","Practice identifying linear vs exponential from a table","25 questions"],links:[{label:"Khan Academy",url:"https://www.khanacademy.org/test-prep/v2-sat-math/x0fcc98a58ba3bea7:advanced-math-harder",color:"blue"}],tip:"Constant differences = linear, constant ratios = exponential. Check the table."},
+  "2026-07-04":{phase:1,title:"Math: Rational & Radical Equations",type:"concept",subject:"math",duration:"1.5 hrs",tasks:["Rational: multiply by LCD to clear denominators","Radical: isolate radical → square both sides","ALWAYS check for extraneous solutions in both types"],links:[{label:"Khan Academy",url:"https://www.khanacademy.org/test-prep/v2-sat-math/x0fcc98a58ba3bea7:advanced-math-harder",color:"blue"}],tip:"Extraneous solutions are a classic SAT trap. Always plug answers back into the original equation."},
+  "2026-07-05":{phase:1,title:"Math: Absolute Value + Review",type:"concept",subject:"math",duration:"1.5 hrs",tasks:["|x| = a: split into x=a AND x=−a","20 absolute value questions + 15 mixed review","Review all Week 4 topics end-to-end"],links:[{label:"Khan Academy",url:"https://www.khanacademy.org/test-prep/v2-sat-math/x0fcc98a58ba3bea7:algebra-harder",color:"blue"}],tip:"|x| < a means −a < x < a. |x| > a means x < −a OR x > a. Know both cold."},
+  "2026-07-06":{phase:1,title:"TIMED PRACTICE: Functions Module",type:"practice",subject:"math",duration:"1.5 hrs",tasks:["Timed Khan Academy Advanced Math section (35 min)","Full review after. Update error log.","All math content covered — R&W starts tomorrow"],links:[{label:"Khan Academy",url:"https://www.khanacademy.org/test-prep/v2-sat-math/x0fcc98a58ba3bea7:advanced-math-harder",color:"blue"}],tip:"Functions, exponentials, rational/radical — all should be solid. On to R&W."},
+  "2026-07-07":{phase:1,title:"R&W: Sentence Boundaries",type:"concept",subject:"rw",duration:"1.5 hrs",tasks:["Learn the period/semicolon rule: both need complete sentences on both sides","Colon: introduces a list or explanation after a complete sentence","25 questions — Erica Meltzer Punctuation chapter"],links:[{label:"Khan Academy SAT",url:"https://www.khanacademy.org/test-prep/sat-reading-and-writing/x0d47bcec73eb6c4b:foundations-expression-of-ideas-and-standard-english-conventions",color:"purple"}],tip:"If you can replace a punctuation mark with a period and it still works → semicolon is correct too."},
+  "2026-07-08":{phase:1,title:"R&W: Coordinating Conjunctions (FANBOYS)",type:"concept",subject:"rw",duration:"1.5 hrs",tasks:["FANBOYS = For And Nor But Or Yet So","Comma + FANBOYS joins two independent clauses","25 questions — grammar drills"],links:[{label:"Khan Academy SAT",url:"https://www.khanacademy.org/test-prep/sat-reading-and-writing/x0d47bcec73eb6c4b:foundations-expression-of-ideas-and-standard-english-conventions",color:"purple"}],tip:"'She studied hard, she got a perfect score.' = WRONG (comma splice). Fix: add 'so' or use semicolon."},
+  "2026-07-09":{phase:1,title:"R&W: Subject-Verb Agreement",type:"concept",subject:"rw",duration:"1.5 hrs",tasks:["Cross out the prepositional phrase between subject and verb","25 questions — agreement chapter","Focus on inverted sentences and collective nouns"],links:[{label:"Khan Academy SAT",url:"https://www.khanacademy.org/test-prep/sat-reading-and-writing/x0d47bcec73eb6c4b:foundations-expression-of-ideas-and-standard-english-conventions",color:"purple"}],tip:"'The collection of rare books [are/is]...' → cross out 'of rare books' → 'The collection IS'."},
+  "2026-07-10":{phase:1,title:"R&W: Pronoun Agreement & Case",type:"concept",subject:"rw",duration:"1.5 hrs",tasks:["Pronouns must agree with antecedent in number","Everyone/someone/each = singular","25 questions — Erica Meltzer pronoun chapter"],links:[{label:"Khan Academy SAT",url:"https://www.khanacademy.org/test-prep/sat-reading-and-writing/x0d47bcec73eb6c4b:foundations-expression-of-ideas-and-standard-english-conventions",color:"purple"}],tip:"'Between you and [I/me]' → object of preposition → use 'me'. Isolation test saves you."},
+  "2026-07-11":{phase:1,title:"R&W: Modifiers & Parallel Structure",type:"concept",subject:"rw",duration:"1.5 hrs",tasks:["Introductory phrase must be followed by what it modifies","Items in a list must be same grammatical form","25 questions"],links:[{label:"Khan Academy SAT",url:"https://www.khanacademy.org/test-prep/sat-reading-and-writing/x0d47bcec73eb6c4b:medium-expression-of-ideas-and-standard-english-conventions",color:"purple"}],tip:"'Running through the park, the trees looked beautiful.' → WRONG. Trees aren't running."},
+  "2026-07-12":{phase:1,title:"TIMED PRACTICE: R&W Grammar Module",type:"practice",subject:"rw",duration:"1.5 hrs",tasks:["Full R&W timed module — 32 min strict","Mix of grammar AND reading questions","Full review after. Error log update."],links:[{label:"Khan Academy SAT",url:"https://www.khanacademy.org/test-prep/sat-reading-and-writing/x0d47bcec73eb6c4b:medium-expression-of-ideas-and-standard-english-conventions",color:"purple"}],tip:"Grammar is rules-based = free points. Own the rules and you own the points."},
+  "2026-07-13":{phase:1,title:"R&W: Words in Context",type:"concept",subject:"rw",duration:"1.5 hrs",tasks:["Cover answer choices → predict meaning from context → match","25 questions — Khan Academy + Words in Context","Focus on HOW the word is used, not what it usually means"],links:[{label:"Khan Academy SAT",url:"https://www.khanacademy.org/test-prep/sat-reading-and-writing/x0d47bcec73eb6c4b:foundations-craft-and-structure",color:"purple"}],tip:"These are NOT vocabulary memorization questions. Read the context, predict, then match."},
+  "2026-07-14":{phase:1,title:"R&W: Text Structure & Purpose",type:"concept",subject:"rw",duration:"1.5 hrs",tasks:["'What is the main purpose?' = FUNCTION, not content","Common purposes: introduce, illustrate, challenge, qualify, support","25 questions"],links:[{label:"Khan Academy SAT",url:"https://www.khanacademy.org/test-prep/sat-reading-and-writing/x0d47bcec73eb6c4b:foundations-craft-and-structure",color:"purple"}],tip:"Wrong answers describe WHAT the text says. Correct answer describes WHY (the function)."},
+  "2026-07-15":{phase:1,title:"R&W: Transitions",type:"concept",subject:"rw",duration:"1.5 hrs",tasks:["Identify logical relationship: contrast / addition / cause / example","25 questions — Khan Academy Transitions","Read sentence 1, read sentence 2, ask what relationship exists"],links:[{label:"Khan Academy SAT",url:"https://www.khanacademy.org/test-prep/sat-reading-and-writing/x0d47bcec73eb6c4b:medium-expression-of-ideas-and-standard-english-conventions",color:"purple"}],tip:"Agreeing → 'furthermore'. Contradicting → 'however'. Explaining → 'therefore'."},
+  "2026-07-16":{phase:1,title:"R&W: Rhetorical Synthesis",type:"concept",subject:"rw",duration:"1.5 hrs",tasks:["Read stated goal → read notes → find answer that fulfills EXACTLY the goal","20 questions — Khan Academy Rhetorical Synthesis","Wrong answers miss part of goal or add info not in notes"],links:[{label:"Khan Academy SAT",url:"https://www.khanacademy.org/test-prep/sat-reading-and-writing/x0d47bcec73eb6c4b:advanced-expression-of-ideas-and-standard-english-conventions",color:"purple"},{label:"Bluebook",url:"https://bluebook.collegeboard.org",color:"blue"}],tip:"The correct answer does EXACTLY what the goal says using EXACTLY the information given. Nothing more."},
+  "2026-07-17":{phase:1,title:"R&W: Command of Evidence (Textual)",type:"concept",subject:"rw",duration:"1.5 hrs",tasks:["Find the line that DIRECTLY proves the stated claim","25 questions — Khan Academy + Bluebook passages","Wrong answers are related but don't directly support the claim"],links:[{label:"Khan Academy SAT",url:"https://www.khanacademy.org/test-prep/sat-reading-and-writing/x0d47bcec73eb6c4b:foundations-information-and-ideas",color:"purple"},{label:"Bluebook",url:"https://bluebook.collegeboard.org",color:"blue"}],tip:"The correct answer makes the connection explicit. If you have to infer, it's probably wrong."},
+  "2026-07-18":{phase:1,title:"TIMED PRACTICE: Full R&W Module (32 min)",type:"practice",subject:"rw",duration:"1.5 hrs",tasks:["Full R&W timed module — 32 min. All question types.","Full review after. Error log update.","One week left in Europe — push hard."],links:[{label:"Khan Academy SAT",url:"https://www.khanacademy.org/test-prep/sat-reading-and-writing/x0d47bcec73eb6c4b:medium-craft-and-structure",color:"purple"}],tip:"Words in Context, Text Structure, Transitions, Synthesis, Evidence — all familiar now? Good."},
+  "2026-07-19":{phase:1,title:"R&W: Central Ideas, Details & Inference",type:"concept",subject:"rw",duration:"1.5 hrs",tasks:["Central idea = the main point the passage makes","Inference = strongly implied, not stated directly","25 questions — reading comprehension + Bluebook"],links:[{label:"Khan Academy SAT",url:"https://www.khanacademy.org/test-prep/sat-reading-and-writing/x0d47bcec73eb6c4b:foundations-information-and-ideas",color:"purple"},{label:"Bluebook",url:"https://bluebook.collegeboard.org",color:"blue"}],tip:"Inference must be NECESSARILY true. If you can imagine the text going the other way, it's not the answer."},
+  "2026-07-20":{phase:1,title:"R&W: Command of Evidence (Quantitative)",type:"concept",subject:"rw",duration:"1.5 hrs",tasks:["Passage + chart: find data that directly supports/challenges the claim","20 questions — Khan Academy + Bluebook passages with charts","Wrong answers use real data but for the wrong group or time"],links:[{label:"Khan Academy SAT",url:"https://www.khanacademy.org/test-prep/sat-reading-and-writing/x0d47bcec73eb6c4b:advanced-information-and-ideas",color:"purple"},{label:"Bluebook",url:"https://bluebook.collegeboard.org",color:"blue"}],tip:"Read the passage claim FIRST, then look at the chart. Find the specific data point for that exact claim."},
+  "2026-07-21":{phase:1,title:"R&W: Cross-Text Connections",type:"concept",subject:"rw",duration:"1.5 hrs",tasks:["Read each text independently, note each author's exact position","20 questions — Erica Meltzer Cross-Text + Bluebook","Focus on WHAT each author claims specifically"],links:[{label:"Khan Academy SAT",url:"https://www.khanacademy.org/test-prep/sat-reading-and-writing/x0d47bcec73eb6c4b:advanced-craft-and-structure",color:"purple"},{label:"Bluebook",url:"https://bluebook.collegeboard.org",color:"blue"}],tip:"Wrong answers misrepresent one author's position. Be precise about which specific point they agree on."},
+  "2026-07-22":{phase:1,title:"Full R&W Timed Module — Final Europe Practice",type:"practice",subject:"rw",duration:"1.5 hrs",tasks:["Full R&W timed module — 32 min strict","All types: grammar, words, evidence, structure, synthesis, cross-text","Deep review — what types are you STILL missing?"],links:[{label:"Khan Academy SAT",url:"https://www.khanacademy.org/test-prep/sat-reading-and-writing/x0d47bcec73eb6c4b:advanced-craft-and-structure",color:"purple"},{label:"Bluebook",url:"https://bluebook.collegeboard.org",color:"blue"}],tip:"Identify final Phase 1 gaps — these are your Phase 2 priority targets."},
+  "2026-07-23":{phase:1,title:"Math Refresh + Phase 1 Wrap-Up",type:"review",subject:"math",duration:"1.5 hrs",tasks:["Skim error log from Weeks 1–4, do 10 questions on top gaps","Write down your top 5 weakness areas for Phase 2","Note your best question types — these are strengths to protect"],links:[{label:"Khan Academy SAT",url:"https://www.khanacademy.org/test-prep/v2-sat-math/x0fcc98a58ba3bea7:algebra-medium",color:"blue"}],tip:"46 days of consistent study while traveling. Phase 2 starts Jul 28 — full throttle."},
+  "2026-07-24":{phase:1,title:"Geometry & Trig Preview",type:"concept",subject:"math",duration:"1.5 hrs",tasks:["Area and perimeter of triangles, rectangles, circles","Volume of prisms, cylinders, cones, spheres","20 geometry questions"],links:[{label:"Khan Academy SAT",url:"https://www.khanacademy.org/test-prep/v2-sat-math/x0fcc98a58ba3bea7:geometry-and-trigonometry-easier",color:"blue"}],tip:"Geometry gets deep treatment in Phase 2. Today: identify any major gaps."},
+  "2026-07-25":{phase:1,title:"Mixed Review + Error Log Read",type:"review",subject:"both",duration:"1.5 hrs",tasks:["10 Math + 10 R&W questions on your hardest types","Read your FULL error log from Phase 1","Write patterns you see — this is your Phase 2 roadmap"],links:[{label:"Khan Academy SAT",url:"https://www.khanacademy.org/test-prep/v2-sat-math",color:"blue"}],tip:"Last full day before heading home. Phase 2: Jul 28. Full intensity, 3–4 hours/day."},
+  "2026-07-27":{phase:1,title:"Travel Day — Light Flashcards Only",type:"rest",subject:"both",duration:"45 min",tasks:["Skim flashcards or top error log entries on the plane","45 min max — protect your energy","Tomorrow Phase 2 begins. Rest tonight."],links:[],tip:"Rest is preparation. Your brain consolidates learning during sleep."},
+  "2026-07-28":{phase:2,title:"FULL PRACTICE TEST #2 (Bluebook)",type:"test",subject:"both",duration:"3.5 hrs",tasks:["Full Bluebook Practice Test #2 — all 4 modules","Real test conditions: no interruptions, strictly timed","Target score: 1250+","Record score by section after"],links:[{label:"Open Bluebook",url:"https://bluebook.collegeboard.org",color:"orange"}],tip:"The jump from Jun 10 to today shows what 7 weeks of work did. Phase 2 is where real gains happen."},
+  "2026-07-29":{phase:2,title:"Test #2 Analysis + Phase 2 Priority Map",type:"review",subject:"both",duration:"2.5 hrs",tasks:["Go through EVERY wrong answer — understand why","Categorize all errors by type","Set Phase 2 TOP 3 Math and TOP 3 R&W targets"],links:[],tip:"Quality analysis = targeted repair = maximum score gains. Don't rush this."},
+  "2026-07-30":{phase:2,title:"Math Deep Repair (Top 2 Weak Areas)",type:"concept",subject:"math",duration:"3 hrs",tasks:["1.5 hrs per weak area: concept review + 30 targeted drills","Use error log to remind yourself of exact mistakes","Depth over breadth — close gaps completely"],links:[{label:"Khan Academy SAT",url:"https://www.khanacademy.org/test-prep/v2-sat-math",color:"blue"}],tip:"Closing 1 gap completely is worth more than touching 5 gaps lightly."},
+  "2026-07-31":{phase:2,title:"R&W Deep Repair (Top 2 Weak Areas)",type:"concept",subject:"rw",duration:"3 hrs",tasks:["1.5 hrs per weak area: Erica Meltzer chapter + 25 targeted questions","Work through slowly — understand each question","Grammar weak? Go back to rules. Reading weak? Focus on strategy."],links:[{label:"Khan Academy SAT",url:"https://www.khanacademy.org/test-prep/sat-reading-and-writing",color:"purple"}],tip:"If grammar is weak: master the rules. If reading is weak: practice the strategy."},
+  "2026-08-01":{phase:2,title:"FULL PRACTICE TEST #3 (Target: 1300+)",type:"test",subject:"both",duration:"3.5 hrs",tasks:["Full Bluebook Practice Test #3 — all 4 modules","Target: 1300+","Record score, note trends. Full review tomorrow."],links:[{label:"Open Bluebook",url:"https://bluebook.collegeboard.org",color:"orange"}],tip:"You just did 2 days of targeted repairs. Does it show up in the score?"},
+  "2026-08-02":{phase:2,title:"Test #3 Error Analysis",type:"review",subject:"both",duration:"2.5 hrs",tasks:["Deep review of every wrong answer. Update error log.","What's still broken despite repairs? Any new errors?","Careless mistakes or concept mistakes?"],links:[],tip:"Pattern recognition is the skill here. The error log is your data."},
+  "2026-08-03":{phase:2,title:"Targeted Repair: Most Common Error Pattern",type:"concept",subject:"both",duration:"2.5 hrs",tasks:["Attack the #1 most common error from Tests #2 and #3 combined","2.5 hours of focused drills on that single category","No topic-hopping today"],links:[{label:"Khan Academy SAT",url:"https://www.khanacademy.org/test-prep/v2-sat-math",color:"blue"}],tip:"Every point you close here is worth 2 points in Phase 3."},
+  "2026-08-04":{phase:2,title:"Hard Algebra (Advanced Problems)",type:"concept",subject:"math",duration:"3 hrs",tasks:["College Panda 'Challenge' problems in Algebra","Official Bluebook hard algebra questions","Work slowly. Show all work. Don't skip steps."],links:[{label:"Bluebook",url:"https://bluebook.collegeboard.org",color:"blue"}],tip:"Hard questions are where 1450 becomes 1600. They're difficult on purpose — but learnable."},
+  "2026-08-05":{phase:2,title:"Hard Advanced Math (Quadratics & Functions)",type:"concept",subject:"math",duration:"3 hrs",tasks:["Complex factoring, non-obvious function compositions","Tricky transformations, systems with non-integer solutions","College Panda hard problems + Bluebook Module 2 questions"],links:[{label:"Bluebook",url:"https://bluebook.collegeboard.org",color:"blue"},{label:"Desmos",url:"https://www.desmos.com/calculator",color:"green"}],tip:"Use Desmos on any graphable question — graph the quadratic, find intersections, verify vertex."},
+  "2026-08-06":{phase:2,title:"Hard Data Analysis + Geometry",type:"concept",subject:"math",duration:"2.5 hrs",tasks:["1.5 hrs: Hard multi-step statistics questions","1 hr: Full geometry review — area, volume, coordinate geometry","Know every formula on the reference sheet cold"],links:[{label:"Khan Academy SAT",url:"https://www.khanacademy.org/test-prep/v2-sat-math/x0fcc98a58ba3bea7:problem-solving-and-data-analysis-medium",color:"blue"}],tip:"Geometry is often undertrained. Every formula on the reference sheet should be memorized."},
+  "2026-08-07":{phase:2,title:"Geometry & Trigonometry Mastery",type:"concept",subject:"math",duration:"3 hrs",tasks:["SOH-CAH-TOA applications (finding sides and angles)","Special right triangles: 30-60-90 and 45-45-90","Arc length, sector area, coordinate geometry distance/midpoint"],links:[{label:"Khan Academy SAT",url:"https://www.khanacademy.org/test-prep/v2-sat-math/x0fcc98a58ba3bea7:geometry-and-trigonometry-medium",color:"blue"}],tip:"Trig = ~4 questions per test. Nail them all = ~40+ free points."},
+  "2026-08-08":{phase:2,title:"FULL PRACTICE TEST #4 (Target: 1400+)",type:"test",subject:"both",duration:"3.5 hrs",tasks:["Full Bluebook Practice Test #4 — all 4 modules","Target: 1400+","Record score by section. Note which question types still dropping."],links:[{label:"Open Bluebook",url:"https://bluebook.collegeboard.org",color:"orange"}],tip:"If you hit 1400+, you're exactly on track. If not, identify what stopped you and repair it."},
+  "2026-08-09":{phase:2,title:"Test #4 Deep Review",type:"review",subject:"both",duration:"2.5 hrs",tasks:["Deep review of every wrong answer. Understand the full solution.","Time yourself per question: are you spending too long anywhere?","Same 3–5 question types causing most losses? Those are Week 10 targets."],links:[],tip:"Patterns in your errors = your roadmap to 1600."},
+  "2026-08-10":{phase:2,title:"Speed Drills (Accuracy + Pace)",type:"practice",subject:"both",duration:"2.5 hrs",tasks:["35 min timer: complete 22 Math questions (full module pace)","32 min timer: complete 27 R&W questions","Review every answer after each timed set"],links:[{label:"Khan Academy SAT",url:"https://www.khanacademy.org/test-prep/v2-sat-math",color:"blue"}],tip:"Easy questions: under 60 sec. Hard questions: 2–3 min. Speed on easy = time for hard."},
+  "2026-08-11":{phase:2,title:"Hard Reading: Inference + Evidence",type:"concept",subject:"rw",duration:"3 hrs",tasks:["Erica Meltzer advanced reading chapters","Hard Bluebook R&W passages — inference and evidence focus","For each wrong answer: why was the other choice not correct?"],links:[{label:"Bluebook",url:"https://bluebook.collegeboard.org",color:"purple"}],tip:"Hard inference: is this choice NECESSARILY true or just POSSIBLY true? Only necessarily true answers are correct."},
+  "2026-08-12":{phase:2,title:"Hard Grammar (Complex Conventions)",type:"concept",subject:"rw",duration:"3 hrs",tasks:["Nested clauses, ambiguous modifiers, inverted sentence order","Possessive vs. contraction: its/it's, their/they're, whose/who's","Erica Meltzer hardest grammar questions + Bluebook"],links:[{label:"Bluebook",url:"https://bluebook.collegeboard.org",color:"purple"}],tip:"Hard grammar errors = either misidentifying the subject or misreading clause structure."},
+  "2026-08-13":{phase:2,title:"Vocabulary Depth + Craft & Structure",type:"concept",subject:"rw",duration:"2.5 hrs",tasks:["1.5 hrs: Hard Words in Context + Text Structure","1 hr: Hard Craft & Structure — author's perspective/stance","Wrong answer? It usually describes what the text says, not why."],links:[{label:"Khan Academy SAT",url:"https://www.khanacademy.org/test-prep/sat-reading-and-writing/x0d47bcec73eb6c4b:advanced-craft-and-structure",color:"purple"}],tip:"Hard Words in Context: the correct word often has a less common meaning. Trust context, not instinct."},
+  "2026-08-14":{phase:2,title:"R&W Weakest Category — 3-Hour Drill",type:"concept",subject:"rw",duration:"3 hrs",tasks:["Pick the ONE question type you're still consistently missing","Re-read the relevant Erica Meltzer chapter","Do 40+ practice questions of ONLY that type"],links:[{label:"Khan Academy SAT",url:"https://www.khanacademy.org/test-prep/sat-reading-and-writing/x0d47bcec73eb6c4b:advanced-expression-of-ideas-and-standard-english-conventions",color:"purple"}],tip:"Elimination of specific weak spots is how you hit 800. Not broad review."},
+  "2026-08-15":{phase:2,title:"FULL PRACTICE TEST #5 (Target: 1500+)",type:"test",subject:"both",duration:"3.5 hrs",tasks:["Full Bluebook Practice Test #5 — all 4 modules","Target: 1500+ — the Ivy-competitive threshold","Record score. Note every wrong answer category."],links:[{label:"Open Bluebook",url:"https://bluebook.collegeboard.org",color:"orange"}],tip:"If you hit 1500+, you're on track for 1600. The climb is real."},
+  "2026-08-16":{phase:2,title:"Test #5 Deep Review",type:"review",subject:"both",duration:"2.5 hrs",tasks:["Deep review of every wrong AND guessed answer","Write out the full correct solution for each wrong answer","At 1500+: remaining errors are process errors (fix these) or hard Qs (ok to miss 1-2)"],links:[],tip:"Focus on eliminating process errors, not hard questions you were meant to miss."},
+  "2026-08-17":{phase:2,title:"Weakest R&W Category — Round 2",type:"concept",subject:"rw",duration:"2.5 hrs",tasks:["Your weakest R&W type — round 2, harder questions only","Use Bluebook hard-level questions exclusively","If still stuck: re-read Erica Meltzer — there might be a rule you're missing"],links:[{label:"Bluebook",url:"https://bluebook.collegeboard.org",color:"purple"}],tip:"Two dedicated sessions and it's still there? Change the strategy, not just the volume."},
+  "2026-08-18":{phase:2,title:"Math: Complete Geometry Review",type:"concept",subject:"math",duration:"2.5 hrs",tasks:["Everything geometry: triangles, circles, 3D shapes, coordinate geometry, trig","30 mixed geometry problems at full difficulty","Recall all SAT reference sheet formulas from memory"],links:[{label:"Khan Academy SAT",url:"https://www.khanacademy.org/test-prep/v2-sat-math/x0fcc98a58ba3bea7:geometry-and-trigonometry-harder",color:"blue"}],tip:"Can you recall every reference sheet formula right now from memory? If not, drill them."},
+  "2026-08-19":{phase:2,title:"R&W: Rhetorical Synthesis Mastery",type:"concept",subject:"rw",duration:"2.5 hrs",tasks:["30 Rhetorical Synthesis questions — timed (under 90 sec each)","Formula: goal → notes → exact match","This should be one of your FASTEST question types on test day"],links:[{label:"Khan Academy SAT",url:"https://www.khanacademy.org/test-prep/sat-reading-and-writing/x0d47bcec73eb6c4b:advanced-expression-of-ideas-and-standard-english-conventions",color:"purple"}],tip:"Rhetorical Synthesis has a formula. Practice it until it's completely automatic."},
+  "2026-08-20":{phase:2,title:"Desmos Mastery Session",type:"concept",subject:"math",duration:"2 hrs",tasks:["Graph quadratics: find vertex, x-intercepts, intersections","Solve systems by finding intersection points","Practice opening Desmos by reflex on any graphable question"],links:[{label:"Desmos",url:"https://www.desmos.com/calculator",color:"green"}],tip:"Desmos mastery = 2–5 extra minutes per module. That time goes to hard problems."},
+  "2026-08-21":{phase:2,title:"Cross-Text + Hard Inference (30 Qs)",type:"concept",subject:"rw",duration:"2.5 hrs",tasks:["30 hard questions: cross-text connections + inference","Cross-text: identify each author's exact claim first, then compare","Inference: use the 'necessarily true' test on every choice"],links:[{label:"Bluebook",url:"https://bluebook.collegeboard.org",color:"purple"}],tip:"Cross-text questions ask about a SPECIFIC aspect of agreement/disagreement — not general views."},
+  "2026-08-22":{phase:2,title:"FULL PRACTICE TEST #6 (Target: 1550+)",type:"test",subject:"both",duration:"3.5 hrs",tasks:["Full Bluebook Practice Test #6 — all 4 modules","Target: 1550+ — near-perfect range","Stay calm on Module 1. Attack Module 2 with confidence."],links:[{label:"Open Bluebook",url:"https://bluebook.collegeboard.org",color:"orange"}],tip:"6 tests in. The process is familiar. Execute cleanly."},
+  "2026-08-23":{phase:2,title:"Test #6 Deep Review",type:"review",subject:"both",duration:"2.5 hrs",tasks:["Deep review of every wrong answer. Update error log.","At 1550+: you're missing 5–10 questions total. Every one is recoverable.","Error log should show your FINAL persistent weaknesses now."],links:[],tip:"At 1550+: every remaining wrong answer is either a learnable pattern or a hard question at the ceiling."},
+  "2026-08-24":{phase:2,title:"Final Repair: Last Error Patterns",type:"concept",subject:"both",duration:"2.5 hrs",tasks:["Use error log from Test #6 to find last 2–3 persistent issues","Targeted drills on those specific types only","No general review today — surgical precision"],links:[{label:"Khan Academy SAT",url:"https://www.khanacademy.org/test-prep/sat-reading-and-writing/x0d47bcec73eb6c4b:advanced-craft-and-structure",color:"blue"}],tip:"These are the final gaps between you and 1600. Eliminate them here."},
+  "2026-08-25":{phase:2,title:"Math Speed Drill (Full 44 Qs in 65 min)",type:"practice",subject:"math",duration:"2.5 hrs",tasks:["Complete all 44 Math questions in 65 minutes","Pacing: ~1.4 min average. 45 sec on easy, 2–3 min on hard.","Review every wrong answer after."],links:[{label:"Bluebook",url:"https://bluebook.collegeboard.org",color:"blue"}],tip:"Speed on easy questions = time for hard ones. Build the pacing instinct now."},
+  "2026-08-26":{phase:2,title:"R&W Speed Drill (Full 54 Qs in 58 min)",type:"practice",subject:"rw",duration:"2.5 hrs",tasks:["Complete all 54 R&W questions in 58 minutes","Grammar: under 45 sec. Reading: 60–90 sec. Flag and move if stuck.","Review every wrong answer after."],links:[{label:"Bluebook",url:"https://bluebook.collegeboard.org",color:"purple"}],tip:"Never get stuck on one question. Flag → move → come back with fresh eyes."},
+  "2026-08-27":{phase:2,title:"FULL PRACTICE TEST #7 (Target: 1580+)",type:"test",subject:"both",duration:"3.5 hrs",tasks:["Full Bluebook Practice Test #7 — all 4 modules","Target: 1580+ — peak performance range","Simulate test day exactly: same time of day, same conditions."],links:[{label:"Open Bluebook",url:"https://bluebook.collegeboard.org",color:"orange"}],tip:"Your last full test before the real thing. Execute everything you've learned."},
+  "2026-08-28":{phase:2,title:"Test #7 Final Error Analysis",type:"review",subject:"both",duration:"2 hrs",tasks:["Go through every wrong answer from Test #7","Make a SHORT list (max 10 items) of what still needs review","This becomes your Phase 3 review list"],links:[],tip:"7 full practice tests. You know this exam better than 99% of people."},
+  "2026-08-29":{phase:2,title:"Light Review: Error Log Only",type:"review",subject:"both",duration:"1.5 hrs",tasks:["Read your error log and your own notes — nothing else","No new material. No drills. 1.5 hrs max.","Protect your mental energy."],links:[],tip:"You've done the work. Today is consolidation, not new learning."},
+  "2026-08-30":{phase:2,title:"Strategy & Mindset Review",type:"review",subject:"both",duration:"1 hr",tasks:["Review test-day strategy: pacing, flagging, when to skip vs. attempt","Review your top 10 error log items one last time","Visualize the test day clearly"],links:[],tip:"From now on: rest is preparation. Your brain needs consolidation time."},
+  "2026-08-31":{phase:2,title:"Rest + Flashcards (45 min max)",type:"rest",subject:"both",duration:"45 min",tasks:["Flashcard review only — 45 min max","No new material. No drills. No tests.","Sleep well tonight. Phase 3 begins tomorrow."],links:[],tip:"You've put in ~200 hours. The score is already inside you."},
+  "2026-09-01":{phase:3,title:"Light Review (Flashcards + Error Log)",type:"review",subject:"both",duration:"45 min",tasks:["Flashcards and error log list (max 10 items) only","45 min max. Nothing else.","No new concepts. No drills. No stress."],links:[],tip:"Trust the work. You're in maintenance mode now."},
+  "2026-09-02":{phase:3,title:"FULL REST DAY — No Studying",type:"rest",subject:"both",duration:"0",tasks:["Zero studying today. This is non-negotiable.","Sleep 8+ hours. Eat well. Exercise lightly.","Do something you enjoy completely."],links:[],tip:"Rest is performance. Your brain consolidates everything you've learned during sleep."},
+  "2026-09-03":{phase:3,title:"Logistics Check + Skim Notes",type:"review",subject:"both",duration:"30 min",tasks:["Confirm test center address and arrival time","Pack: valid ID, admission ticket, pencils, snack for break","Skim your top 10 error log items one last time"],links:[{label:"College Board",url:"https://www.collegeboard.org",color:"blue"}],tip:"Tomorrow is the night before. Simple, calm, ready."},
+  "2026-09-04":{phase:3,title:"Night Before — Skim + SLEEP",type:"rest",subject:"both",duration:"30 min",tasks:["Skim your top 5–10 hardest error log items (30 min ONLY)","Pack your bag: ID, admission ticket, pencils","Eat a good meal. Relax. In bed by 10 PM."],links:[],tip:"Sleep is the most important prep tonight. Everything is already inside you. Go rest."},
+  "2026-09-05":{phase:3,title:"SAT TEST DAY 🏆 TARGET: 1600",type:"test",subject:"both",duration:"~4 hrs",tasks:["Arrive 30 min early. Bring ID + admission ticket + snacks.","R&W: Read question first → read passage → apply strategy","Math: Define variable → write equation → solve. Use Desmos in Module 2.","Module 1: Aim for perfect — it unlocks the hard Module 2","Module 2: Execute. You've seen harder in practice."],links:[],tip:"200+ hours. 7 full tests. Hundreds of drills. You are prepared. Walk in, trust the work, and execute. 1600."}
+};
+
+const MILESTONES = [
+  {date:"2026-06-10",label:"Diagnostic",target:"~1100",color:"#6366f1"},
+  {date:"2026-07-28",label:"Test #2",target:"1250+",color:"#3b82f6"},
+  {date:"2026-08-01",label:"Test #3",target:"1300+",color:"#06b6d4"},
+  {date:"2026-08-08",label:"Test #4",target:"1400+",color:"#f97316"},
+  {date:"2026-08-15",label:"Test #5",target:"1500+",color:"#a855f7"},
+  {date:"2026-08-22",label:"Test #6",target:"1550+",color:"#ec4899"},
+  {date:"2026-08-27",label:"Test #7",target:"1580+",color:"#ef4444"},
+  {date:"2026-09-05",label:"SAT Day",target:"1600",color:"#22c55e"},
+];
+
+const MATH_TOPICS = [
+  {name:"Linear Equations (1 var)",week:"Jun 12"},{name:"Linear Equations (2 var)",week:"Jun 13"},
+  {name:"Systems of Equations",week:"Jun 14"},{name:"Linear Inequalities",week:"Jun 15"},
+  {name:"Word Problems",week:"Jun 16"},{name:"Interpreting Linear Functions",week:"Jun 17"},
+  {name:"Ratios & Proportions",week:"Jun 19"},{name:"Percentages & Percent Change",week:"Jun 20"},
+  {name:"Statistics (Mean/Median/SD)",week:"Jun 21"},{name:"Data Interpretation",week:"Jun 22"},
+  {name:"Probability",week:"Jun 23"},{name:"Factoring Quadratics",week:"Jun 25"},
+  {name:"Quadratic Formula & Discriminant",week:"Jun 26"},{name:"Vertex Form & Parabola",week:"Jun 27"},
+  {name:"Polynomial Operations",week:"Jun 29"},{name:"Function Notation & Range",week:"Jul 1"},
+  {name:"Function Transformations",week:"Jul 2"},{name:"Exponential Functions",week:"Jul 3"},
+  {name:"Rational & Radical Equations",week:"Jul 4"},{name:"Absolute Value",week:"Jul 5"},
+  {name:"Geometry & Area/Volume",week:"Aug"},{name:"Trigonometry (SOH-CAH-TOA)",week:"Aug"},
+  {name:"Coordinate Geometry",week:"Aug"},{name:"Desmos Mastery",week:"Aug 20"},
+];
+const RW_TOPICS = [
+  {name:"Sentence Boundaries",week:"Jul 7"},{name:"Coordinating Conjunctions",week:"Jul 8"},
+  {name:"Subject-Verb Agreement",week:"Jul 9"},{name:"Pronoun Agreement & Case",week:"Jul 10"},
+  {name:"Modifiers & Parallel Structure",week:"Jul 11"},{name:"Words in Context",week:"Jul 13"},
+  {name:"Text Structure & Purpose",week:"Jul 14"},{name:"Transitions",week:"Jul 15"},
+  {name:"Rhetorical Synthesis",week:"Jul 16"},{name:"Command of Evidence (Textual)",week:"Jul 17"},
+  {name:"Central Ideas & Inference",week:"Jul 19"},{name:"Command of Evidence (Quant.)",week:"Jul 20"},
+  {name:"Cross-Text Connections",week:"Jul 21"},
+];
+
+// ═══ STATE ═══
+let currentScore = parseInt(localStorage.getItem('sat_score') || '1100');
+let testScores = JSON.parse(localStorage.getItem('sat_test_scores') || '{"0":1100}');
+let checkedTopics = JSON.parse(localStorage.getItem('sat_topics') || '{}');
+let selectedMonth = 5;
+let selectedDateKey = null;
+let scoreChart = null;
+
+// ═══ HELPERS ═══
+function pad(n){return String(n).padStart(2,'0');}
+function dateKey(y,m,d){return `${y}-${pad(m+1)}-${pad(d)}`;}
+function todayKey(){const n=new Date();return dateKey(n.getFullYear(),n.getMonth(),n.getDate());}
+function daysBetween(a,b){return Math.round((b-a)/(864e5));}
+
+function getCalClass(key){
+  const s=SESSIONS[key];
+  if(!s) return '';
+  if(s.type==='test') return 'p2t';
+  if(s.phase===0) return 'p0';
+  if(s.phase===1&&s.subject==='math') return 'p1m';
+  if(s.phase===1&&s.subject==='rw') return 'p1r';
+  if(s.phase===1) return 'p1m';
+  if(s.phase===2) return 'p2';
+  if(s.phase===3) return 'p3';
+  if(s.type==='rest') return 'rst';
+  return '';
+}
+
+function getDotColor(s){
+  if(s.type==='test') return '#ef4444';
+  if(s.subject==='math') return '#3b82f6';
+  if(s.subject==='rw') return '#a855f7';
+  if(s.phase===0) return '#6366f1';
+  if(s.phase===3) return '#22c55e';
+  return '#f97316';
+}
+
+function findNextSession(){
+  const keys=Object.keys(SESSIONS).sort();
+  const today=new Date(); today.setHours(0,0,0,0);
+  const tk=todayKey();
+  if(SESSIONS[tk]) return {key:tk,session:SESSIONS[tk],isToday:true};
+  for(let k of keys){
+    const d=new Date(k+'T00:00:00');
+    if(d>today) return {key:k,session:SESSIONS[k],isToday:false};
+  }
+  return null;
+}
+
+// ═══ SCORE DISPLAY ═══
+function updateScoreDisplay(){
+  const pct=((currentScore-400)/1200)*100;
+  const gaugeCirc=515.22, r=82;
+  const filled=(currentScore/1600)*gaugeCirc;
+  const heroOffset=gaugeCirc-filled;
+  const dashCirc=427.26;
+  const dashFilled=(currentScore/1600)*dashCirc;
+  const dashOffset=dashCirc-dashFilled;
+
+  // sidebar
+  document.getElementById('sb-score').textContent=currentScore;
+  document.getElementById('sb-bar').style.width=pct+'%';
+  // hero
+  document.getElementById('hero-score').textContent=currentScore;
+  const hgc=document.getElementById('hero-gauge-circle');
+  if(hgc) setTimeout(()=>hgc.style.strokeDashoffset=heroOffset,100);
+  // home stats
+  ['hs-score','d-score'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=currentScore;});
+  ['hs-gap','d-gap'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=1600-currentScore;});
+  // gauge
+  const dgc=document.getElementById('dash-gauge');
+  if(dgc) setTimeout(()=>dgc.style.strokeDashoffset=dashOffset,100);
+  document.getElementById('d-gauge-score').textContent=currentScore;
+}
+
+function updateCountdown(){
+  const now=new Date(); now.setHours(0,0,0,0);
+  const diff=Math.max(0,daysBetween(now,SAT_DATE));
+  ['countdown-num','hs-days','d-days'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=diff;});
+}
+
+// ═══ NAVIGATION ═══
+function showView(id, el){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  const view=document.getElementById('view-'+id);
+  if(view) view.classList.add('active');
+  if(el && el.classList && el.classList.contains('nav-item')) el.classList.add('active');
+  if(id==='home') renderHome();
+  if(id==='dashboard') renderDashboard();
+  if(id==='calendar') renderCalendar();
+  if(id==='topics') renderTopics();
+  if(id==='scores') renderScores();
+  window.scrollTo(0,0);
+}
+
+// ═══ HOME ═══
+function renderHome(){
+  updateCountdown();
+  updateScoreDisplay();
+
+  // Today card
+  const found=findNextSession();
+  const wrap=document.getElementById('home-today-card');
+  if(found){
+    const s=found.session;
+    const label=found.isToday?'📅 Today\'s Session':'⏭️ Next Session';
+    const d=new Date(found.key+'T12:00:00');
+    const dateStr=d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+    const typeLabels={test:'🔴 TEST',concept:'📖 Concept',practice:'⏱ Practice',review:'🔍 Review',rest:'😴 Rest'};
+    const subLbl=s.subject==='math'?'📐 Math':s.subject==='rw'?'📝 R&W':'🎯 Both';
+    const tasks=s.tasks.slice(0,4).map(t=>`<div class="today-task-row"><span class="task-arr">→</span>${t}</div>`).join('');
+    const links=s.links.map(l=>`<a class="link-btn ${l.color}" href="${l.url}" target="_blank">↗ ${l.label}</a>`).join('');
+    wrap.innerHTML=`<div class="today-card">
+      <div class="today-pill">${label}</div>
+      <div class="today-title">${s.title}</div>
+      <div class="today-meta">
+        <div class="today-chip">📅 ${dateStr}</div>
+        <div class="today-chip">⏱ ${s.duration}</div>
+        <div class="today-chip">${subLbl}</div>
+        <span class="badge badge-${s.type}">${typeLabels[s.type]||s.type}</span>
+      </div>
+      <div class="today-tasks">${tasks}</div>
+      <div class="today-links">${links}</div>
+      ${(()=>{const bks=BOOK_REFS[found.key]||[];if(!bks.length)return '';return `<div style="margin-top:14px;"><div style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;margin-bottom:8px;">📚 Reading Assignment</div><div style="display:flex;flex-direction:column;gap:6px;">`+bks.map(bk=>`<a class="link-btn book" href="${bk.url}" target="_blank" style="font-size:11px;padding:7px 12px;">${bk.icon} ${bk.label}</a>`).join('')+`</div></div>`;})()}
+      ${s.tip?`<div class="today-tip">💡 <strong>Key Insight:</strong> ${s.tip}</div>`:''}
+    </div>`;
+  } else {
+    wrap.innerHTML=`<div class="today-card"><div class="today-title">🏆 All sessions complete — go ace that test!</div></div>`;
+  }
+
+  // Phase cards
+  const today=new Date(); today.setHours(0,0,0,0);
+  const phases=[
+    {name:'Phase 0',dates:'Jun 10–11',start:new Date('2026-06-10'),end:new Date('2026-06-12'),color:'#6366f1',desc:'Diagnostic & setup'},
+    {name:'Phase 1 · Europe',dates:'Jun 12–Jul 27',start:new Date('2026-06-12'),end:new Date('2026-07-28'),color:'#3b82f6',desc:'Full topic coverage @ 9pm CEST'},
+    {name:'Phase 2 · Intensive',dates:'Jul 28–Aug 31',start:new Date('2026-07-28'),end:new Date('2026-09-01'),color:'#f97316',desc:'3-4 hrs/day, 7 full tests'},
+    {name:'Phase 3 · Peak',dates:'Sep 1–5',start:new Date('2026-09-01'),end:SAT_DATE,color:'#22c55e',desc:'Rest, review & execute'},
+  ];
+  const phaseWrap=document.getElementById('home-phases');
+  phaseWrap.innerHTML=phases.map(p=>{
+    const isActive=today>=p.start&&today<p.end;
+    const isPast=today>=p.end;
+    const total=daysBetween(p.start,p.end);
+    const done=Math.min(total,Math.max(0,daysBetween(p.start,today)));
+    const pct=Math.round((done/total)*100);
+    return `<div class="phase-mini-card" style="${isActive?`border-color:${p.color}33;background:${p.color}0a;`:''}">
+      <div class="pm-header">
+        <div class="pm-dot" style="background:${p.color};${isActive?`box-shadow:0 0 8px ${p.color};`:''}"></div>
+        <div class="pm-name">${p.name}</div>
+        ${isActive?`<span style="font-size:10px;font-weight:700;color:${p.color};margin-left:auto;background:${p.color}18;padding:2px 8px;border-radius:99px;">ACTIVE</span>`:isPast?`<span style="font-size:10px;color:var(--muted);margin-left:auto;">✓ Done</span>`:''}
+      </div>
+      <div class="pm-dates" style="font-size:11px;color:var(--muted);">${p.dates} · ${p.desc}</div>
+      <div class="pm-bar-track"><div class="pm-bar-fill" style="width:${pct}%;background:${p.color};"></div></div>
+      <div class="pm-pct">${pct}% complete</div>
+    </div>`;
+  }).join('');
+}
+
+// ═══ DASHBOARD ═══
+function renderDashboard(){
+  updateCountdown();
+  updateScoreDisplay();
+  document.getElementById('dash-date').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+
+  // Today card
+  const found=findNextSession();
+  const wrap=document.getElementById('dash-today-card');
+  if(found){
+    const s=found.session;
+    const label=found.isToday?'📅 Today':'⏭️ Next Session';
+    const d=new Date(found.key+'T12:00:00');
+    const dateStr=d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+    const typeLabels={test:'🔴 TEST',concept:'📖 Concept',practice:'⏱ Practice',review:'🔍 Review',rest:'😴 Rest'};
+    const subLbl=s.subject==='math'?'📐 Math':s.subject==='rw'?'📝 R&W':'🎯 Both';
+    const tasks=s.tasks.map(t=>`<div class="today-task-row"><span class="task-arr">→</span>${t}</div>`).join('');
+    const links=s.links.map(l=>`<a class="link-btn ${l.color}" href="${l.url}" target="_blank">↗ ${l.label}</a>`).join('');
+    wrap.innerHTML=`<div class="today-card">
+      <div class="today-pill">${label}</div>
+      <div class="today-title">${s.title}</div>
+      <div class="today-meta">
+        <div class="today-chip">📅 ${dateStr}</div>
+        <div class="today-chip">⏱ ${s.duration}</div>
+        <div class="today-chip">${subLbl}</div>
+        <span class="badge badge-${s.type}">${typeLabels[s.type]||s.type}</span>
+      </div>
+      <div class="today-tasks">${tasks}</div>
+      <div class="today-links">${links}</div>
+      ${(()=>{const bks=BOOK_REFS[found.key]||[];if(!bks.length)return '';return `<div style="margin-top:14px;"><div style="font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.09em;margin-bottom:8px;">📚 Reading Assignment</div><div style="display:flex;flex-direction:column;gap:6px;">`+bks.map(bk=>`<a class="link-btn book" href="${bk.url}" target="_blank" style="font-size:11px;padding:7px 12px;">${bk.icon} ${bk.label}</a>`).join('')+`</div></div>`;})()}
+      ${s.tip?`<div class="today-tip">💡 ${s.tip}</div>`:''}
+    </div>`;
+  }
+
+  // Timeline
+  const START=START_DATE, END=SAT_DATE;
+  const totalDays=daysBetween(START,END);
+  const today=new Date(); today.setHours(0,0,0,0);
+  const phases=[
+    {label:'Phase 0',start:START,end:new Date('2026-06-12'),color:'#6366f1'},
+    {label:'Math',start:new Date('2026-06-12'),end:new Date('2026-07-07'),color:'#3b82f6'},
+    {label:'R&W',start:new Date('2026-07-07'),end:new Date('2026-07-28'),color:'#a855f7'},
+    {label:'Intensive',start:new Date('2026-07-28'),end:new Date('2026-09-01'),color:'#f97316'},
+    {label:'Peak',start:new Date('2026-09-01'),end:END,color:'#22c55e'},
+  ];
+  const tl=document.getElementById('dash-timeline');
+  tl.innerHTML=phases.map(p=>{
+    const pct=(daysBetween(p.start,p.end)/totalDays*100).toFixed(1);
+    const isActive=today>=p.start&&today<p.end;
+    const todayPct=isActive?(daysBetween(p.start,today)/daysBetween(p.start,p.end)*100).toFixed(1):null;
+    return `<div class="phase-block" style="width:${pct}%;background:${p.color};opacity:${isActive?1:0.55};">
+      <span class="phase-lbl">${p.label}</span>
+      ${todayPct!==null?`<div class="today-marker" style="left:${todayPct}%;"></div>`:''}
+    </div>`;
+  }).join('');
+
+  // Milestones
+  const mrow=document.getElementById('dash-milestones');
+  mrow.innerHTML=MILESTONES.map((m,i)=>{
+    const isPast=new Date(m.date+'T00:00:00')<=today;
+    const stored=testScores[i];
+    return `<div class="ms-card" style="${isPast?`border-color:${m.color}33;`:''}" >
+      <div class="ms-lbl">${m.label}</div>
+      <div class="ms-val" style="color:${stored?m.color:'var(--muted2)'};">${stored||m.target}</div>
+      <div class="ms-sub">${stored?'actual':'target'}</div>
+    </div>`;
+  }).join('');
+}
+
+// ═══ CALENDAR ═══
+const MONTHS=[
+  {name:'June 2026',y:2026,m:5},
+  {name:'July 2026',y:2026,m:6},
+  {name:'August 2026',y:2026,m:7},
+  {name:'September 2026',y:2026,m:8},
+];
+
+function renderCalendar(){
+  const tabs=document.getElementById('month-tabs');
+  tabs.innerHTML=MONTHS.map((mo,i)=>`<div class="month-tab ${i===selectedMonth-5?'active':''}" onclick="switchMonth(${i+5})">${mo.name}</div>`).join('');
+  renderGrid();
+  if(selectedDateKey) showSessionDetail(selectedDateKey);
+}
+
+function switchMonth(idx){
+  selectedMonth=idx;
+  document.querySelectorAll('.month-tab').forEach((t,i)=>t.classList.toggle('active',i===idx-5));
+  renderGrid();
+}
+
+function renderGrid(){
+  const mo=MONTHS[selectedMonth-5];
+  const grid=document.getElementById('cal-grid');
+  const firstDay=new Date(mo.y,mo.m,1).getDay();
+  const daysInMonth=new Date(mo.y,mo.m+1,0).getDate();
+  const tk=todayKey();
+  let html='';
+  for(let i=0;i<firstDay;i++) html+=`<div class="cal-day empty"></div>`;
+  for(let d=1;d<=daysInMonth;d++){
+    const k=dateKey(mo.y,mo.m,d);
+    const cls=getCalClass(k);
+    const isToday=k===tk;
+    const isSel=k===selectedDateKey;
+    const s=SESSIONS[k];
+    const dotColor=s?getDotColor(s):'transparent';
+    html+=`<div class="cal-day ${cls}${isToday?' today-real':''}${isSel?' selected':''}" onclick="selectDay('${k}')" title="${s?s.title:''}">
+      <div class="cal-dn-num">${d}</div>
+      ${s?`<div class="cal-dot" style="background:${dotColor}"></div>`:''}
+    </div>`;
+  }
+  grid.innerHTML=html;
+}
+
+function selectDay(key){
+  selectedDateKey=key;
+  renderGrid();
+  showSessionDetail(key);
+}
+
+function showSessionDetail(key){
+  const panel=document.getElementById('session-panel');
+  const s=SESSIONS[key];
+  if(!s){
+    panel.innerHTML=`<div class="sp-empty"><div class="sp-empty-icon">🌴</div><div style="font-size:13px;color:var(--muted2);">No session on this day<br>Rest and recharge!</div></div>`;
+    return;
+  }
+  const d=new Date(key+'T12:00:00');
+  const dateStr=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+  const phaseNames=['Phase 0','Phase 1 · Europe','Phase 2 · Intensive','Phase 3 · Peak'];
+  const phaseColors=['#6366f1','#3b82f6','#f97316','#22c55e'];
+  const typeLabels={test:'🔴 Test Day',concept:'📖 Concept',practice:'⏱ Practice',review:'🔍 Review',rest:'😴 Rest'};
+  const subLbl=s.subject==='math'?'📐 Math':s.subject==='rw'?'📝 R&W':'🎯 Both';
+  const pc=phaseColors[s.phase]||'#3b82f6';
+  const tasks=s.tasks.map(t=>`<div class="sp-task"><span class="sp-task-arr">→</span>${t}</div>`).join('');
+  const links=s.links.length?`<div class="sp-section-title" style="margin-top:0;">Open Now</div><div class="sp-links-col">${s.links.map(l=>`<a class="sp-link link-btn ${l.color}" href="${l.url}" target="_blank">↗ ${l.label}</a>`).join('')}</div>`:'' ;
+  panel.innerHTML=`
+    <div class="sp-date-str">${dateStr}</div>
+    <div class="sp-phase-tag" style="background:${pc}18;color:${pc};">${phaseNames[s.phase]||'Phase'}</div>
+    <div class="sp-title">${s.title}</div>
+    <div class="sp-chips">
+      <span class="sp-chip">⏱ ${s.duration}</span>
+      <span class="sp-chip">${subLbl}</span>
+      <span class="badge badge-${s.type}">${typeLabels[s.type]||s.type}</span>
+    </div>
+    <div class="sp-divider"></div>
+    <div class="sp-section-title">What to do</div>
+    ${tasks}
+    ${links?`<div class="sp-divider"></div>${links}`:''}
+    ${(()=>{const bks=BOOK_REFS[key]||[];if(!bks.length)return '';return `<div class="sp-divider"></div><div class="sp-sec-title">📚 Reading Assignment</div><div class="sp-links-col">`+bks.map(bk=>`<a class="sp-link link-btn book" href="${bk.url}" target="_blank">${bk.icon} ${bk.label}</a>`).join('')+`</div>`;})()}
+    ${s.tip?`<div class="sp-divider"></div><div class="sp-tip">💡 ${s.tip}</div>`:''}
+  `;
+}
+
+// ═══ TOPICS ═══
+function renderTopics(){
+  const mathDone=MATH_TOPICS.filter((_,i)=>checkedTopics['m'+i]).length;
+  const rwDone=RW_TOPICS.filter((_,i)=>checkedTopics['r'+i]).length;
+  const mPct=Math.round(mathDone/MATH_TOPICS.length*100);
+  const rPct=Math.round(rwDone/RW_TOPICS.length*100);
+
+  document.getElementById('topics-overview').innerHTML=`
+    <div class="ov-card" style="background:rgba(59,130,246,0.05);border-color:rgba(59,130,246,0.15);">
+      <div class="ov-top">
+        <div class="ov-pct" style="color:var(--blue-l);">${mPct}%</div>
+        <div class="ov-count">${mathDone}/${MATH_TOPICS.length} topics</div>
+      </div>
+      <div class="ov-lbl">📐 Math Mastery</div>
+      <div class="ov-bar"><div class="ov-fill" style="width:${mPct}%;background:linear-gradient(90deg,var(--blue),var(--cyan));"></div></div>
+    </div>
+    <div class="ov-card" style="background:rgba(168,85,247,0.05);border-color:rgba(168,85,247,0.15);">
+      <div class="ov-top">
+        <div class="ov-pct" style="color:var(--purple-l);">${rPct}%</div>
+        <div class="ov-count">${rwDone}/${RW_TOPICS.length} topics</div>
+      </div>
+      <div class="ov-lbl">📝 Reading & Writing Mastery</div>
+      <div class="ov-bar"><div class="ov-fill" style="width:${rPct}%;background:linear-gradient(90deg,var(--purple),var(--pink));"></div></div>
+    </div>`;
+
+  function makeRows(topics, prefix, color){
+    return topics.map((t,i)=>{
+      const checked=!!checkedTopics[prefix+i];
+      return `<div class="topic-row">
+        <div class="topic-check ${checked?'checked':''}" onclick="toggleTopic('${prefix}',${i})"
+          style="${checked?`background:${color};border-color:${color};`:''}">${checked?'✓':''}</div>
+        <div class="topic-name ${checked?'done':''}">${t.name}</div>
+        <div class="topic-week">${t.week}</div>
+      </div>`;
+    }).join('');
+  }
+
+  document.getElementById('topics-grid').innerHTML=`
+    <div class="topics-card">
+      <div class="tc-hdr"><span class="tc-icon">📐</span><span class="tc-title">Math Topics</span><span class="tc-count">${mathDone}/${MATH_TOPICS.length}</span></div>
+      ${makeRows(MATH_TOPICS,'m','#3b82f6')}
+    </div>
+    <div class="topics-card">
+      <div class="tc-hdr"><span class="tc-icon">📝</span><span class="tc-title">Reading &amp; Writing</span><span class="tc-count">${rwDone}/${RW_TOPICS.length}</span></div>
+      ${makeRows(RW_TOPICS,'r','#a855f7')}
+    </div>`;
+}
+
+function toggleTopic(prefix,i){
+  checkedTopics[prefix+i]=!checkedTopics[prefix+i];
+  localStorage.setItem('sat_topics',JSON.stringify(checkedTopics));
+  renderTopics();
+}
+
+// ═══ SCORES ═══
+function renderScores(){
+  // Inputs (2 rows of 4)
+  document.getElementById('score-inputs').innerHTML=MILESTONES.map((m,i)=>`
+    <div class="si-card" style="${testScores[i]?`border-color:${m.color}44;`:''}" >
+      <div class="si-lbl">${m.label}</div>
+      <div class="si-target">Target: ${m.target}</div>
+      <input class="si-input" type="number" min="400" max="1600"
+        value="${testScores[i]||''}" placeholder="—"
+        oninput="updateTestScore(${i},this.value)"
+        style="${testScores[i]?`border-color:${m.color};color:${m.color};`:''}">
+    </div>`).join('');
+
+  // Chart
+  const ctx=document.getElementById('scoreChart').getContext('2d');
+  const labels=MILESTONES.map(m=>m.label);
+  const targets=MILESTONES.map(m=>parseInt(m.target.replace('+','').replace('~',''))||1100);
+  const actuals=MILESTONES.map((_,i)=>testScores[i]||null);
+  if(scoreChart) scoreChart.destroy();
+  scoreChart=new Chart(ctx,{
+    type:'line',
+    data:{labels,datasets:[
+      {label:'Target Path',data:targets,borderColor:'rgba(99,102,241,0.4)',borderDash:[6,3],pointRadius:0,fill:false,tension:0.4},
+      {label:'Your Score',data:actuals,borderColor:'#3b82f6',backgroundColor:'rgba(59,130,246,0.08)',
+        pointBackgroundColor:MILESTONES.map(m=>m.color),pointRadius:7,pointHoverRadius:9,
+        fill:true,tension:0.4,spanGaps:true},
+      {label:'Goal: 1600',data:MILESTONES.map(()=>1600),borderColor:'rgba(34,197,94,0.3)',borderDash:[4,4],pointRadius:0,fill:false},
+    ]},
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{labels:{color:'#94a3b8',font:{size:11},boxWidth:16}}},
+      scales:{
+        x:{grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#64748b',font:{size:11}}},
+        y:{min:900,max:1650,grid:{color:'rgba(255,255,255,0.04)'},ticks:{color:'#64748b',font:{size:11}}},
+      }
+    }
+  });
+}
+
+function updateTestScore(i,val){
+  const v=parseInt(val);
+  if(v>=400&&v<=1600){
+    testScores[i]=v;
+    localStorage.setItem('sat_test_scores',JSON.stringify(testScores));
+    // update current score to latest test
+    const latest=Object.entries(testScores).filter(([,s])=>s).sort(([a],[b])=>b-a)[0];
+    if(latest){currentScore=latest[1];localStorage.setItem('sat_score',currentScore);}
+    updateScoreDisplay();
+    renderScores();
+  } else if(!val){
+    delete testScores[i];
+    localStorage.setItem('sat_test_scores',JSON.stringify(testScores));
+    renderScores();
+  }
+}
+
+// ═══ MODAL ═══
+function openModal(){
+  document.getElementById('modal-input').value=currentScore;
+  document.getElementById('score-modal').classList.add('open');
+  setTimeout(()=>document.getElementById('modal-input').select(),50);
+}
+function closeModal(){document.getElementById('score-modal').classList.remove('open');}
+function saveScore(){
+  const v=parseInt(document.getElementById('modal-input').value);
+  if(v>=400&&v<=1600){
+    currentScore=v;
+    localStorage.setItem('sat_score',v);
+    updateScoreDisplay();
+    closeModal();
+    if(document.getElementById('view-dashboard').classList.contains('active')) renderDashboard();
+    if(document.getElementById('view-home').classList.contains('active')) renderHome();
+  }
+}
+document.getElementById('modal-input').addEventListener('keydown',e=>{if(e.key==='Enter')saveScore();if(e.key==='Escape')closeModal();});
+document.getElementById('score-modal').addEventListener('click',e=>{if(e.target===e.currentTarget)closeModal();});
+
+// ═══ INIT ═══
+function init(){
+  updateScoreDisplay();
+  updateCountdown();
+  renderHome();
+  // auto-select current month in calendar
+  const nm=new Date().getMonth();
+  selectedMonth=(nm>=5&&nm<=8)?nm:5;
+  // live countdown every minute
+  setInterval(updateCountdown,60000);
+}
+init();
+</script>
+</body>
+</html>
