@@ -26,7 +26,7 @@ body{background:var(--bg);color:var(--text);min-height:100vh;display:flex;overfl
 ::-webkit-scrollbar{width:5px;}
 ::-webkit-scrollbar-track{background:transparent;}
 ::-webkit-scrollbar-thumb{background:var(--s3);border-radius:99px;}
-
+ 
 /* SIDEBAR */
 #sidebar{width:var(--sw);background:var(--s1);border-right:1px solid var(--border);position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:200;overflow-y:auto;}
 .sb-logo{padding:26px 20px 20px;border-bottom:1px solid var(--border);}
@@ -51,13 +51,13 @@ body{background:var(--bg);color:var(--text);min-height:100vh;display:flex;overfl
 .ssw-bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--purple));transition:width 1s cubic-bezier(.4,0,.2,1);}
 .ssw-btn{font-size:11px;color:var(--blue-l);background:none;border:none;cursor:pointer;font-family:inherit;font-weight:600;display:flex;align-items:center;gap:4px;}
 .ssw-btn:hover{opacity:.8;}
-
+ 
 /* MAIN */
 #main{margin-left:var(--sw);flex:1;min-height:100vh;}
 .view{display:none;}
 .view.active{display:block;animation:pageIn .28s ease;}
 @keyframes pageIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
-
+ 
 /* CARDS */
 .card{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:22px;transition:border-color .2s;}
 .card:hover{border-color:var(--border2);}
@@ -68,7 +68,7 @@ body{background:var(--bg);color:var(--text);min-height:100vh;display:flex;overfl
 .stat-card{text-align:center;padding:22px 16px;}
 .stat-num{font-size:36px;font-weight:900;letter-spacing:-1.5px;line-height:1;}
 .stat-lbl{font-size:12px;color:var(--muted2);margin-top:6px;font-weight:500;}
-
+ 
 /* BADGES */
 .badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;padding:3px 8px;border-radius:99px;text-transform:uppercase;letter-spacing:.05em;}
 .badge-test{background:rgba(239,68,68,0.15);color:var(--red-l);}
@@ -76,7 +76,7 @@ body{background:var(--bg);color:var(--text);min-height:100vh;display:flex;overfl
 .badge-practice{background:rgba(168,85,247,0.15);color:var(--purple-l);}
 .badge-review{background:rgba(249,115,22,0.15);color:var(--orange-l);}
 .badge-rest{background:rgba(107,114,128,0.15);color:#9ca3af;}
-
+ 
 /* LINK BTNS */
 .link-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:var(--rsm);font-size:12px;font-weight:600;text-decoration:none;transition:all .15s;cursor:pointer;border:1px solid transparent;font-family:inherit;white-space:nowrap;}
 .link-btn.blue{background:rgba(59,130,246,0.12);color:var(--blue-l);border-color:rgba(59,130,246,0.2);}
@@ -87,7 +87,7 @@ body{background:var(--bg);color:var(--text);min-height:100vh;display:flex;overfl
 .link-btn.green:hover{background:rgba(34,197,94,0.22);transform:translateY(-1px);}
 .link-btn.orange{background:rgba(249,115,22,0.12);color:var(--orange-l);border-color:rgba(249,115,22,0.2);}
 .link-btn.orange:hover{background:rgba(249,115,22,0.22);transform:translateY(-1px);}
-
+ 
 /* HOME */
 .hero{position:relative;padding:56px 44px 48px;overflow:hidden;border-bottom:1px solid var(--border);}
 .hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 15% 50%,rgba(59,130,246,0.16) 0%,transparent 55%),radial-gradient(ellipse at 85% 20%,rgba(168,85,247,0.12) 0%,transparent 50%),radial-gradient(ellipse at 65% 85%,rgba(34,197,94,0.07) 0%,transparent 45%);animation:heroPulse 7s ease-in-out infinite alternate;}
@@ -113,18 +113,18 @@ body{background:var(--bg);color:var(--text);min-height:100vh;display:flex;overfl
 .countdown-num{font-size:42px;font-weight:900;letter-spacing:-2px;color:var(--yellow-l);}
 .countdown-lbl{font-size:10px;color:var(--muted2);font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-top:3px;}
 .countdown-date{font-size:11px;color:var(--muted);margin-top:6px;}
-
+ 
 .home-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:22px 44px;background:var(--s1);border-bottom:1px solid var(--border);}
 .hs-card{padding:16px 18px;background:var(--s2);border:1px solid var(--border);border-radius:var(--r);transition:border-color .2s;}
 .hs-card:hover{border-color:var(--border2);}
 .hs-num{font-size:28px;font-weight:900;letter-spacing:-1px;line-height:1.1;}
 .hs-lbl{font-size:11px;color:var(--muted2);margin-top:4px;font-weight:500;}
 .hs-sub{font-size:10px;color:var(--muted);margin-top:2px;}
-
+ 
 .home-body{padding:28px 44px 40px;}
 .section-hdr{font-size:18px;font-weight:800;letter-spacing:-.4px;margin-bottom:16px;}
 .home-main-grid{display:grid;grid-template-columns:1fr 330px;gap:20px;margin-bottom:28px;}
-
+ 
 /* TODAY CARD */
 .today-card{background:linear-gradient(135deg,rgba(59,130,246,0.07),rgba(168,85,247,0.07));border:1px solid rgba(59,130,246,0.18);border-radius:var(--rlg);padding:28px;}
 .today-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(59,130,246,0.14);color:var(--blue-l);font-size:10px;font-weight:800;padding:4px 12px;border-radius:99px;margin-bottom:14px;text-transform:uppercase;letter-spacing:.08em;border:1px solid rgba(59,130,246,0.2);}
@@ -136,7 +136,7 @@ body{background:var(--bg);color:var(--text);min-height:100vh;display:flex;overfl
 .task-arr{color:var(--blue-l);font-weight:700;flex-shrink:0;margin-top:1px;}
 .today-links{display:flex;gap:8px;flex-wrap:wrap;}
 .today-tip{margin-top:16px;background:rgba(234,179,8,0.07);border:1px solid rgba(234,179,8,0.18);border-radius:var(--rsm);padding:12px 16px;font-size:12px;color:var(--yellow-l);line-height:1.5;}
-
+ 
 /* Phase card on home */
 .phase-card{display:flex;flex-direction:column;gap:16px;}
 .phase-mini-card{padding:16px;background:var(--s2);border:1px solid var(--border);border-radius:var(--r);transition:all .2s;}
@@ -148,37 +148,37 @@ body{background:var(--bg);color:var(--text);min-height:100vh;display:flex;overfl
 .pm-bar-track{height:4px;background:var(--s3);border-radius:99px;overflow:hidden;}
 .pm-bar-fill{height:100%;border-radius:99px;transition:width .6s;}
 .pm-pct{font-size:10px;color:var(--muted);margin-top:5px;text-align:right;}
-
+ 
 .home-resources{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:0;}
 .res-card{padding:20px;background:var(--s1);border:1px solid var(--border);border-radius:var(--r);text-decoration:none;transition:all .2s;display:block;cursor:pointer;}
 .res-card:hover{border-color:var(--border2);transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,0.35);}
 .res-icon{font-size:26px;margin-bottom:10px;}
 .res-name{font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px;}
 .res-desc{font-size:11px;color:var(--muted);line-height:1.4;}
-
+ 
 /* DASHBOARD */
 .dash-wrap{padding:32px 44px;}
-
+ 
 /* Gauge */
 .gauge-wrap{display:flex;flex-direction:column;align-items:center;}
 .gauge-svg-el{transform:rotate(-90deg);}
 .gauge-center-el{text-align:center;}
 .gauge-score-el{font-size:36px;font-weight:900;letter-spacing:-2px;background:linear-gradient(135deg,var(--blue-l),var(--purple-l));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
-
+ 
 /* Phase timeline */
 .timeline-bar{display:flex;border-radius:8px;overflow:hidden;height:32px;margin-top:6px;}
 .phase-block{display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;position:relative;transition:opacity .2s;}
 .phase-block:hover{opacity:.85;}
 .phase-lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px;}
 .today-marker{position:absolute;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 8px #fff;}
-
+ 
 /* Milestones */
 .milestone-row{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;}
 .ms-card{text-align:center;padding:14px 8px;background:var(--s2);border-radius:var(--r);border:1px solid var(--border);}
 .ms-lbl{font-size:10px;color:var(--muted);font-weight:700;margin-bottom:6px;}
 .ms-val{font-size:18px;font-weight:900;line-height:1;}
 .ms-sub{font-size:10px;color:var(--muted);margin-top:4px;}
-
+ 
 /* CALENDAR */
 .cal-wrap{padding:0 44px 40px;}
 .month-tabs{display:flex;gap:8px;margin-bottom:18px;}
@@ -206,7 +206,7 @@ body{background:var(--bg);color:var(--text);min-height:100vh;display:flex;overfl
 .cal-day.p2t{background:rgba(239,68,68,0.15);} .cal-day.p2t .cal-dn-num{color:var(--red-l);}
 .cal-day.p3{background:rgba(34,197,94,0.10);} .cal-day.p3 .cal-dn-num{color:var(--green-l);}
 .cal-day.rst{background:rgba(107,114,128,0.08);} .cal-day.rst .cal-dn-num{color:var(--muted2);}
-
+ 
 /* Session panel */
 .session-panel{background:var(--s1);border:1px solid var(--border);border-radius:var(--rlg);padding:24px;position:sticky;top:24px;}
 .sp-empty{text-align:center;color:var(--muted);padding:50px 20px;}
@@ -223,7 +223,7 @@ body{background:var(--bg);color:var(--text);min-height:100vh;display:flex;overfl
 .sp-link{display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:var(--rsm);text-decoration:none;font-size:12px;font-weight:600;transition:all .15s;}
 .sp-tip{background:rgba(234,179,8,0.07);border:1px solid rgba(234,179,8,0.18);border-radius:var(--rsm);padding:12px 14px;font-size:11px;color:var(--yellow-l);line-height:1.5;}
 .sp-divider{height:1px;background:var(--border);margin:14px 0;}
-
+ 
 /* TOPICS */
 .topics-wrap{padding:0 44px 40px;}
 .topics-overview{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:24px;}
@@ -247,7 +247,7 @@ body{background:var(--bg);color:var(--text);min-height:100vh;display:flex;overfl
 .topic-name{font-size:13px;font-weight:500;flex:1;}
 .topic-name.done{text-decoration:line-through;color:var(--muted);}
 .topic-week{font-size:11px;color:var(--muted);white-space:nowrap;}
-
+ 
 /* SCORES */
 .scores-wrap{padding:0 44px 40px;}
 .score-inputs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;}
@@ -258,7 +258,7 @@ body{background:var(--bg);color:var(--text);min-height:100vh;display:flex;overfl
 .si-input:focus{border-color:var(--blue);}
 .si-input::placeholder{color:var(--muted);font-size:18px;}
 .chart-container{height:280px;position:relative;}
-
+ 
 /* MODAL */
 .modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.78);z-index:500;backdrop-filter:blur(6px);align-items:center;justify-content:center;}
 .modal-overlay.open{display:flex;animation:mIn .2s ease;}
@@ -274,20 +274,140 @@ body{background:var(--bg);color:var(--text);min-height:100vh;display:flex;overfl
 .btn-save:hover{box-shadow:0 6px 20px rgba(59,130,246,0.4);transform:translateY(-1px);}
 .btn-cancel{padding:12px 22px;border-radius:var(--rsm);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:all .15s;flex:1;background:var(--s2);color:var(--muted2);border:1px solid var(--border2);}
 .btn-cancel:hover{color:var(--text);border-color:var(--border3);}
-
+ 
 /* PAGE TOP */
 .page-top{padding:32px 44px 0;margin-bottom:24px;}
 .page-top h1{font-size:28px;font-weight:900;letter-spacing:-.8px;}
 .page-top p{color:var(--muted2);margin-top:5px;font-size:13px;}
-
-
+ 
+ 
 .link-btn.book{background:rgba(251,191,36,0.1);color:#fbbf24;border-color:rgba(251,191,36,0.2);}
 .link-btn.book:hover{background:rgba(251,191,36,0.2);transform:translateY(-1px);}
 .divider{height:1px;background:var(--border);margin:20px 0;}
+ 
+/* MOBILE HEADER */
+.mob-header{display:none;}
+.sb-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:190;backdrop-filter:blur(3px);}
+.sb-backdrop.open{display:block;}
+ 
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:768px){
+  /* Mobile top bar */
+  .mob-header{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:12px 16px;background:var(--s1);border-bottom:1px solid var(--border);
+    position:sticky;top:0;z-index:150;
+  }
+  .mob-logo{display:flex;align-items:center;gap:10px;}
+  .mob-title-wrap .sb-title{font-size:13px;}
+  .mob-title-wrap .sb-sub{font-size:10px;color:var(--muted);}
+  .mob-hamburger{
+    width:38px;height:38px;display:flex;align-items:center;justify-content:center;
+    background:var(--s2);border:1px solid var(--border2);border-radius:var(--rsm);
+    cursor:pointer;font-size:20px;flex-shrink:0;
+  }
+ 
+  /* Sidebar slides in as overlay */
+  #sidebar{
+    transform:translateX(-100%);
+    transition:transform .28s cubic-bezier(.4,0,.2,1);
+    width:min(280px,80vw);
+  }
+  #sidebar.open{transform:translateX(0);}
+ 
+  /* Main: no left offset, slight bottom padding */
+  #main{margin-left:0;padding-bottom:24px;}
+ 
+  /* Hero */
+  .hero{padding:24px 16px 20px;}
+  .hero-inner{flex-direction:column;gap:20px;align-items:flex-start;}
+  .hero-right{flex-direction:row;align-items:center;justify-content:center;width:100%;gap:16px;flex-shrink:1;}
+  .hero-title{font-size:28px;letter-spacing:-.8px;}
+  .hero-sub{font-size:13px;max-width:100%;margin-bottom:20px;}
+  .hero-countdown{padding:12px 16px;min-width:0;flex:1;}
+  .countdown-num{font-size:28px;}
+  .hero-gauge-svg{width:120px;height:120px;}
+  .hero-gauge-score{font-size:26px;}
+ 
+  /* Stats row */
+  .home-stats{grid-template-columns:1fr 1fr;padding:14px 16px;gap:10px;}
+  .hs-num{font-size:22px;}
+ 
+  /* Home body */
+  .home-body{padding:18px 16px 28px;}
+  .home-main-grid{grid-template-columns:1fr;gap:16px;}
+  .home-resources{grid-template-columns:1fr 1fr;gap:10px;}
+  .res-card{padding:14px;}
+ 
+  /* Universal grids */
+  .grid2{grid-template-columns:1fr;}
+  .grid3{grid-template-columns:1fr;}
+  .grid4{grid-template-columns:1fr 1fr;}
+ 
+  /* Milestone row */
+  .milestone-row{grid-template-columns:repeat(4,1fr);gap:6px;}
+  .ms-val{font-size:14px;}
+ 
+  /* Dashboard */
+  .dash-wrap{padding:18px 16px;}
+ 
+  /* Calendar */
+  .cal-wrap{padding:0 16px 28px;}
+  .cal-layout{grid-template-columns:1fr;}
+  .session-panel{position:static;margin-top:16px;}
+  .month-tabs{flex-wrap:wrap;gap:6px;}
+ 
+  /* Topics */
+  .topics-wrap{padding:0 16px 28px;}
+  .topics-overview{grid-template-columns:1fr;}
+  .topics-grid{grid-template-columns:1fr;}
+ 
+  /* Scores */
+  .scores-wrap{padding:0 16px 28px;}
+  .score-inputs-grid{grid-template-columns:1fr 1fr;}
+ 
+  /* Page headers */
+  .page-top{padding:18px 16px 0;}
+  .page-top h1{font-size:22px;}
+ 
+  /* Modal */
+  .modal-box{width:calc(100vw - 32px);padding:24px;}
+  .modal-input{font-size:28px;}
+ 
+  /* Misc */
+  .link-btn{font-size:11px;padding:7px 12px;gap:5px;}
+  .today-card{padding:18px;}
+  .today-title{font-size:17px;}
+  .section-hdr{font-size:16px;}
+  .stat-num{font-size:28px;}
+}
+ 
+@media(max-width:420px){
+  .hero-title{font-size:24px;}
+  .hero-right{flex-direction:column;gap:12px;}
+  .grid4{grid-template-columns:1fr;}
+  .home-resources{grid-template-columns:1fr;}
+  .milestone-row{grid-template-columns:repeat(2,1fr);}
+  .score-inputs-grid{grid-template-columns:1fr;}
+  .home-stats{grid-template-columns:1fr 1fr;}
+}
 </style>
 </head>
 <body>
-
+ 
+<!-- MOBILE HEADER -->
+<div class="mob-header" id="mobHeader">
+  <div class="mob-logo">
+    <div class="sb-icon">🎯</div>
+    <div class="mob-title-wrap">
+      <div class="sb-title">SAT 1600</div>
+      <div class="sb-sub">Dudu's Mission</div>
+    </div>
+  </div>
+  <div class="mob-hamburger" onclick="toggleSidebar()">☰</div>
+</div>
+<div class="sb-backdrop" id="sbBackdrop" onclick="toggleSidebar()"></div>
+ 
 <!-- SIDEBAR -->
 <div id="sidebar">
   <div class="sb-logo">
@@ -324,10 +444,10 @@ body{background:var(--bg);color:var(--text);min-height:100vh;display:flex;overfl
     <button class="ssw-btn" onclick="openModal()">✏️ Update score</button>
   </div>
 </div>
-
+ 
 <!-- MAIN -->
 <div id="main">
-
+ 
 <!-- HOME -->
 <div class="view active" id="view-home">
   <!-- Hero -->
@@ -369,7 +489,7 @@ body{background:var(--bg);color:var(--text);min-height:100vh;display:flex;overfl
       </div>
     </div>
   </div>
-
+ 
   <!-- Stats row -->
   <div class="home-stats">
     <div class="hs-card">
@@ -393,7 +513,7 @@ body{background:var(--bg);color:var(--text);min-height:100vh;display:flex;overfl
       <div class="hs-sub">Full plan loaded</div>
     </div>
   </div>
-
+ 
   <!-- Body -->
   <div class="home-body">
     <div class="home-main-grid">
@@ -434,7 +554,7 @@ body{background:var(--bg);color:var(--text);min-height:100vh;display:flex;overfl
     </div>
   </div>
 </div>
-
+ 
 <!-- DASHBOARD -->
 <div class="view" id="view-dashboard">
   <div class="page-top">
@@ -464,7 +584,7 @@ body{background:var(--bg);color:var(--text);min-height:100vh;display:flex;overfl
         <div class="stat-lbl">Sep 5, 2026</div>
       </div>
     </div>
-
+ 
     <div class="grid2" style="margin-bottom:16px;">
       <div id="dash-today-card"></div>
       <div style="display:flex;flex-direction:column;gap:16px;">
@@ -503,14 +623,14 @@ body{background:var(--bg);color:var(--text);min-height:100vh;display:flex;overfl
         </div>
       </div>
     </div>
-
+ 
     <div class="card">
       <div class="card-title">Score Milestones</div>
       <div class="milestone-row" id="dash-milestones"></div>
     </div>
   </div>
 </div>
-
+ 
 <!-- CALENDAR -->
 <div class="view" id="view-calendar">
   <div class="page-top">
@@ -545,7 +665,7 @@ body{background:var(--bg);color:var(--text);min-height:100vh;display:flex;overfl
     </div>
   </div>
 </div>
-
+ 
 <!-- TOPICS -->
 <div class="view" id="view-topics">
   <div class="page-top">
@@ -557,7 +677,7 @@ body{background:var(--bg);color:var(--text);min-height:100vh;display:flex;overfl
     <div class="topics-grid" id="topics-grid"></div>
   </div>
 </div>
-
+ 
 <!-- SCORES -->
 <div class="view" id="view-scores">
   <div class="page-top">
@@ -575,9 +695,9 @@ body{background:var(--bg);color:var(--text);min-height:100vh;display:flex;overfl
     </div>
   </div>
 </div>
-
+ 
 </div><!-- #main -->
-
+ 
 <!-- MODAL -->
 <div class="modal-overlay" id="score-modal">
   <div class="modal-box">
@@ -590,9 +710,9 @@ body{background:var(--bg);color:var(--text);min-height:100vh;display:flex;overfl
     </div>
   </div>
 </div>
-
+ 
 <script>
-
+ 
 // === BOOK REFERENCES ===
 const BOOK_REFS = {
   "2026-06-12":[{label:"College Panda: Linear Equations & Word Problems",url:"https://thecollegepanda.com/books/",icon:"📚"}],
@@ -649,7 +769,7 @@ const BOOK_REFS = {
 // ═══ DATA ═══
 const SAT_DATE = new Date('2026-09-05T00:00:00');
 const START_DATE = new Date('2026-06-10T00:00:00');
-
+ 
 const SESSIONS = {
   "2026-06-10":{phase:0,title:"Diagnostic Test #1 (FULL)",type:"test",subject:"both",duration:"3.5 hrs",tasks:["Open Bluebook → Practice → Full Test","Complete all 4 modules without stopping","Record score by section after finishing","Note your R&W and Math breakdown"],links:[{label:"Open Bluebook",url:"https://bluebook.collegeboard.org",color:"blue"}],tip:"This is your baseline — not your ceiling. Don't judge the score, just collect the data."},
   "2026-06-11":{phase:0,title:"Score Analysis + Study System Setup",type:"review",subject:"both",duration:"3 hrs",tasks:["Categorize every wrong answer by topic type","Build your Priority List — top 5 weakest areas","Set up your Error Log (Google Doc or notebook)","Register for September SAT if not done yet!"],links:[{label:"Khan Academy SAT",url:"https://www.khanacademy.org/test-prep/v2-sat-math",color:"green"},{label:"Register SAT",url:"https://www.collegeboard.org",color:"blue"}],tip:"Your error log is your most important tool. Keep it updated every single session."},
@@ -739,7 +859,7 @@ const SESSIONS = {
   "2026-09-04":{phase:3,title:"Night Before — Skim + SLEEP",type:"rest",subject:"both",duration:"30 min",tasks:["Skim your top 5–10 hardest error log items (30 min ONLY)","Pack your bag: ID, admission ticket, pencils","Eat a good meal. Relax. In bed by 10 PM."],links:[],tip:"Sleep is the most important prep tonight. Everything is already inside you. Go rest."},
   "2026-09-05":{phase:3,title:"SAT TEST DAY 🏆 TARGET: 1600",type:"test",subject:"both",duration:"~4 hrs",tasks:["Arrive 30 min early. Bring ID + admission ticket + snacks.","R&W: Read question first → read passage → apply strategy","Math: Define variable → write equation → solve. Use Desmos in Module 2.","Module 1: Aim for perfect — it unlocks the hard Module 2","Module 2: Execute. You've seen harder in practice."],links:[],tip:"200+ hours. 7 full tests. Hundreds of drills. You are prepared. Walk in, trust the work, and execute. 1600."}
 };
-
+ 
 const MILESTONES = [
   {date:"2026-06-10",label:"Diagnostic",target:"~1100",color:"#6366f1"},
   {date:"2026-07-28",label:"Test #2",target:"1250+",color:"#3b82f6"},
@@ -750,7 +870,7 @@ const MILESTONES = [
   {date:"2026-08-27",label:"Test #7",target:"1580+",color:"#ef4444"},
   {date:"2026-09-05",label:"SAT Day",target:"1600",color:"#22c55e"},
 ];
-
+ 
 const MATH_TOPICS = [
   {name:"Linear Equations (1 var)",week:"Jun 12"},{name:"Linear Equations (2 var)",week:"Jun 13"},
   {name:"Systems of Equations",week:"Jun 14"},{name:"Linear Inequalities",week:"Jun 15"},
@@ -774,7 +894,7 @@ const RW_TOPICS = [
   {name:"Central Ideas & Inference",week:"Jul 19"},{name:"Command of Evidence (Quant.)",week:"Jul 20"},
   {name:"Cross-Text Connections",week:"Jul 21"},
 ];
-
+ 
 // ═══ STATE ═══
 let currentScore = parseInt(localStorage.getItem('sat_score') || '1100');
 let testScores = JSON.parse(localStorage.getItem('sat_test_scores') || '{"0":1100}');
@@ -782,13 +902,13 @@ let checkedTopics = JSON.parse(localStorage.getItem('sat_topics') || '{}');
 let selectedMonth = 5;
 let selectedDateKey = null;
 let scoreChart = null;
-
+ 
 // ═══ HELPERS ═══
 function pad(n){return String(n).padStart(2,'0');}
 function dateKey(y,m,d){return `${y}-${pad(m+1)}-${pad(d)}`;}
 function todayKey(){const n=new Date();return dateKey(n.getFullYear(),n.getMonth(),n.getDate());}
 function daysBetween(a,b){return Math.round((b-a)/(864e5));}
-
+ 
 function getCalClass(key){
   const s=SESSIONS[key];
   if(!s) return '';
@@ -802,7 +922,7 @@ function getCalClass(key){
   if(s.type==='rest') return 'rst';
   return '';
 }
-
+ 
 function getDotColor(s){
   if(s.type==='test') return '#ef4444';
   if(s.subject==='math') return '#3b82f6';
@@ -811,7 +931,7 @@ function getDotColor(s){
   if(s.phase===3) return '#22c55e';
   return '#f97316';
 }
-
+ 
 function findNextSession(){
   const keys=Object.keys(SESSIONS).sort();
   const today=new Date(); today.setHours(0,0,0,0);
@@ -823,7 +943,7 @@ function findNextSession(){
   }
   return null;
 }
-
+ 
 // ═══ SCORE DISPLAY ═══
 function updateScoreDisplay(){
   const pct=((currentScore-400)/1200)*100;
@@ -833,7 +953,7 @@ function updateScoreDisplay(){
   const dashCirc=427.26;
   const dashFilled=(currentScore/1600)*dashCirc;
   const dashOffset=dashCirc-dashFilled;
-
+ 
   // sidebar
   document.getElementById('sb-score').textContent=currentScore;
   document.getElementById('sb-bar').style.width=pct+'%';
@@ -849,14 +969,18 @@ function updateScoreDisplay(){
   if(dgc) setTimeout(()=>dgc.style.strokeDashoffset=dashOffset,100);
   document.getElementById('d-gauge-score').textContent=currentScore;
 }
-
+ 
 function updateCountdown(){
   const now=new Date(); now.setHours(0,0,0,0);
   const diff=Math.max(0,daysBetween(now,SAT_DATE));
   ['countdown-num','hs-days','d-days'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent=diff;});
 }
-
+ 
 // ═══ NAVIGATION ═══
+function toggleSidebar(){
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sbBackdrop').classList.toggle('open');
+}
 function showView(id, el){
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
@@ -868,14 +992,19 @@ function showView(id, el){
   if(id==='calendar') renderCalendar();
   if(id==='topics') renderTopics();
   if(id==='scores') renderScores();
+  // close sidebar on mobile after navigation
+  if(window.innerWidth<=768){
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('sbBackdrop').classList.remove('open');
+  }
   window.scrollTo(0,0);
 }
-
+ 
 // ═══ HOME ═══
 function renderHome(){
   updateCountdown();
   updateScoreDisplay();
-
+ 
   // Today card
   const found=findNextSession();
   const wrap=document.getElementById('home-today-card');
@@ -905,7 +1034,7 @@ function renderHome(){
   } else {
     wrap.innerHTML=`<div class="today-card"><div class="today-title">🏆 All sessions complete — go ace that test!</div></div>`;
   }
-
+ 
   // Phase cards
   const today=new Date(); today.setHours(0,0,0,0);
   const phases=[
@@ -933,13 +1062,13 @@ function renderHome(){
     </div>`;
   }).join('');
 }
-
+ 
 // ═══ DASHBOARD ═══
 function renderDashboard(){
   updateCountdown();
   updateScoreDisplay();
   document.getElementById('dash-date').textContent=new Date().toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
-
+ 
   // Today card
   const found=findNextSession();
   const wrap=document.getElementById('dash-today-card');
@@ -967,7 +1096,7 @@ function renderDashboard(){
       ${s.tip?`<div class="today-tip">💡 ${s.tip}</div>`:''}
     </div>`;
   }
-
+ 
   // Timeline
   const START=START_DATE, END=SAT_DATE;
   const totalDays=daysBetween(START,END);
@@ -989,7 +1118,7 @@ function renderDashboard(){
       ${todayPct!==null?`<div class="today-marker" style="left:${todayPct}%;"></div>`:''}
     </div>`;
   }).join('');
-
+ 
   // Milestones
   const mrow=document.getElementById('dash-milestones');
   mrow.innerHTML=MILESTONES.map((m,i)=>{
@@ -1002,7 +1131,7 @@ function renderDashboard(){
     </div>`;
   }).join('');
 }
-
+ 
 // ═══ CALENDAR ═══
 const MONTHS=[
   {name:'June 2026',y:2026,m:5},
@@ -1010,20 +1139,20 @@ const MONTHS=[
   {name:'August 2026',y:2026,m:7},
   {name:'September 2026',y:2026,m:8},
 ];
-
+ 
 function renderCalendar(){
   const tabs=document.getElementById('month-tabs');
   tabs.innerHTML=MONTHS.map((mo,i)=>`<div class="month-tab ${i===selectedMonth-5?'active':''}" onclick="switchMonth(${i+5})">${mo.name}</div>`).join('');
   renderGrid();
   if(selectedDateKey) showSessionDetail(selectedDateKey);
 }
-
+ 
 function switchMonth(idx){
   selectedMonth=idx;
   document.querySelectorAll('.month-tab').forEach((t,i)=>t.classList.toggle('active',i===idx-5));
   renderGrid();
 }
-
+ 
 function renderGrid(){
   const mo=MONTHS[selectedMonth-5];
   const grid=document.getElementById('cal-grid');
@@ -1046,13 +1175,13 @@ function renderGrid(){
   }
   grid.innerHTML=html;
 }
-
+ 
 function selectDay(key){
   selectedDateKey=key;
   renderGrid();
   showSessionDetail(key);
 }
-
+ 
 function showSessionDetail(key){
   const panel=document.getElementById('session-panel');
   const s=SESSIONS[key];
@@ -1086,14 +1215,14 @@ function showSessionDetail(key){
     ${s.tip?`<div class="sp-divider"></div><div class="sp-tip">💡 ${s.tip}</div>`:''}
   `;
 }
-
+ 
 // ═══ TOPICS ═══
 function renderTopics(){
   const mathDone=MATH_TOPICS.filter((_,i)=>checkedTopics['m'+i]).length;
   const rwDone=RW_TOPICS.filter((_,i)=>checkedTopics['r'+i]).length;
   const mPct=Math.round(mathDone/MATH_TOPICS.length*100);
   const rPct=Math.round(rwDone/RW_TOPICS.length*100);
-
+ 
   document.getElementById('topics-overview').innerHTML=`
     <div class="ov-card" style="background:rgba(59,130,246,0.05);border-color:rgba(59,130,246,0.15);">
       <div class="ov-top">
@@ -1111,7 +1240,7 @@ function renderTopics(){
       <div class="ov-lbl">📝 Reading & Writing Mastery</div>
       <div class="ov-bar"><div class="ov-fill" style="width:${rPct}%;background:linear-gradient(90deg,var(--purple),var(--pink));"></div></div>
     </div>`;
-
+ 
   function makeRows(topics, prefix, color){
     return topics.map((t,i)=>{
       const checked=!!checkedTopics[prefix+i];
@@ -1123,7 +1252,7 @@ function renderTopics(){
       </div>`;
     }).join('');
   }
-
+ 
   document.getElementById('topics-grid').innerHTML=`
     <div class="topics-card">
       <div class="tc-hdr"><span class="tc-icon">📐</span><span class="tc-title">Math Topics</span><span class="tc-count">${mathDone}/${MATH_TOPICS.length}</span></div>
@@ -1134,13 +1263,13 @@ function renderTopics(){
       ${makeRows(RW_TOPICS,'r','#a855f7')}
     </div>`;
 }
-
+ 
 function toggleTopic(prefix,i){
   checkedTopics[prefix+i]=!checkedTopics[prefix+i];
   localStorage.setItem('sat_topics',JSON.stringify(checkedTopics));
   renderTopics();
 }
-
+ 
 // ═══ SCORES ═══
 function renderScores(){
   // Inputs (2 rows of 4)
@@ -1153,7 +1282,7 @@ function renderScores(){
         oninput="updateTestScore(${i},this.value)"
         style="${testScores[i]?`border-color:${m.color};color:${m.color};`:''}">
     </div>`).join('');
-
+ 
   // Chart
   const ctx=document.getElementById('scoreChart').getContext('2d');
   const labels=MILESTONES.map(m=>m.label);
@@ -1179,7 +1308,7 @@ function renderScores(){
     }
   });
 }
-
+ 
 function updateTestScore(i,val){
   const v=parseInt(val);
   if(v>=400&&v<=1600){
@@ -1196,7 +1325,7 @@ function updateTestScore(i,val){
     renderScores();
   }
 }
-
+ 
 // ═══ MODAL ═══
 function openModal(){
   document.getElementById('modal-input').value=currentScore;
@@ -1217,7 +1346,7 @@ function saveScore(){
 }
 document.getElementById('modal-input').addEventListener('keydown',e=>{if(e.key==='Enter')saveScore();if(e.key==='Escape')closeModal();});
 document.getElementById('score-modal').addEventListener('click',e=>{if(e.target===e.currentTarget)closeModal();});
-
+ 
 // ═══ INIT ═══
 function init(){
   updateScoreDisplay();
@@ -1233,3 +1362,4 @@ init();
 </script>
 </body>
 </html>
+ 
